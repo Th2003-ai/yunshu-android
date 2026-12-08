@@ -1,0 +1,168 @@
+package com.example.yunshu.net
+
+import android.content.Context
+import com.example.yunshu.data.Prefs
+import com.example.yunshu.model.ApplyItem
+import com.example.yunshu.model.GoodsItem
+import com.example.yunshu.model.MenuNode
+import com.example.yunshu.model.MessageItem
+import com.example.yunshu.model.NoticeItem
+import com.example.yunshu.model.TodoItem
+import com.example.yunshu.model.TodoSummary
+import com.example.yunshu.model.UserInfo
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+import org.json.JSONArray
+import org.json.JSONObject
+
+/**
+ * 业务接口封装。全部在 IO 线程执行，UI 层用协程 await 即可。
+ * 接口来自云枢工作台后端（Spring Boot，统一返回 {code,message,data}）。
+ */
+object Repo {
+
+    data class LoginResult(val token: String, val user: UserInfo, val menus: List<MenuNode>)
+
+    suspend fun login(context: Context, username: String, password: String): LoginResult =
+        withContext(Dispatchers.IO) {
+            val body = JSONObject().put("username", username).put("password", password)
+            val data = Http.post(context, "/api/auth/login", body)
+                ?: throw ApiException("登录返回为空")
+            val token = data.optString("token")
+            val json = data.optJSONObject("user") ?: JSONObject()
+            val user = UserInfo.from(json)
+            Prefs.saveSession(
+                context,
+                token = token,
+                username = user.username,
+                nickname = user.nickname,
+                dept = user.deptName,
+                roles = user.roleNames.joinToString("、")
+            )
+            LoginResult(token, user, parseMenus(data.optJSONArray("menus")))
+        }
+
+    suspend fun me(context: Context): LoginResult =
+        withContext(Dispatchers.IO) {
+            val data = Http.get(context, "/api/auth/me") ?: throw ApiException("获取用户信息失败")
+            val user = UserInfo.from(data.optJSONObject("user") ?: JSONObject())
+            LoginResult(Prefs.token(context).orEmpty(), user, parseMenus(data.optJSONArray("menus")))
+        }
+
+    suspend fun notices(context: Context, page: Int = 1, size: Int = 20): Pair<List<NoticeItem>, Int> =
+        withContext(Dispatchers.IO) {
+            val data = Http.get(context, "/api/notice/list?page=$page&size=$size") ?: JSONObject()
+            val records = data.optJSONArray("records")
+            val list = mutableListOf<NoticeItem>()
+            if (records != null) {
+                for (i in 0 until records.length()) {
+                    list.add(NoticeItem.from(records.getJSONObject(i)))
+                }
+            }
+            list to data.optInt("total")
+        }
+
+    suspend fun goodsOptions(context: Context): List<GoodsItem> =
+        withContext(Dispatchers.IO) {
+            val data = Http.get(context, "/api/apply/form/goods-options") ?: JSONObject()
+            val array = data.optJSONArray("__array") ?: JSONArray()
+            val list = mutableListOf<GoodsItem>()
+            for (i in 0 until array.length()) {
+                list.add(GoodsItem.from(array.getJSONObject(i)))
+            }
+            list
+        }
+
+    suspend fun submitApply(context: Context, items: List<GoodsItem>, reason: String): Long =
+        withContext(Dispatchers.IO) {
+            val jsonItems = JSONArray()
+            items.filter { it.quantity > 0 }.forEach {
+                jsonItems.put(JSONObject().put("goodsId", it.id).put("quantity", it.quantity))
+            }
+            val body = JSONObject().put("items", jsonItems).put("applyReason", reason)
+            val data = Http.post(context, "/api/apply/form/submit", body) ?: JSONObject()
+            data.optLong("id")
+        }
+
+    suspend fun myApplies(context: Context, page: Int = 1, size: Int = 20): Pair<List<ApplyItem>, Int> =
+        withContext(Dispatchers.IO) {
+            val data = Http.get(context, "/api/apply/form/my?page=$page&size=$size") ?: JSONObject()
+            val records = data.optJSONArray("records")
+            val list = mutableListOf<ApplyItem>()
+            if (records != null) {
+                for (i in 0 until records.length()) {
+                    list.add(ApplyItem.from(records.getJSONObject(i)))
+                }
+            }
+            list to data.optInt("total")
+        }
+
+    suspend fun todoSummary(context: Context): TodoSummary =
+        withContext(Dispatchers.IO) {
+            val data = Http.get(context, "/api/todo/summary") ?: JSONObject()
+            TodoSummary(
+                approval = data.optInt("approval"),
+                outbound = data.optInt("outbound"),
+                mine = data.optInt("mine")
+            )
+        }
+
+    suspend fun todoList(context: Context, type: String = "approval"): List<TodoItem> =
+        withContext(Dispatchers.IO) {
+            val data = Http.get(context, "/api/todo/list?type=$type&page=1&size=50") ?: JSONObject()
+            val records = data.optJSONArray("records")
+            val list = mutableListOf<TodoItem>()
+            if (records != null) {
+                for (i in 0 until records.length()) {
+                    list.add(TodoItem.from(records.getJSONObject(i)))
+                }
+            }
+            list
+        }
+
+    suspend fun messages(context: Context, page: Int = 1, size: Int = 20): Pair<List<MessageItem>, Int> =
+        withContext(Dispatchers.IO) {
+            val data = Http.get(context, "/api/message/list?page=$page&size=$size") ?: JSONObject()
+            val records = data.optJSONArray("records")
+            val list = mutableListOf<MessageItem>()
+            if (records != null) {
+                for (i in 0 until records.length()) {
+                    list.add(MessageItem.from(records.getJSONObject(i)))
+                }
+            }
+            list to data.optInt("total")
+        }
+
+    suspend fun unreadCount(context: Context): Int =
+        withContext(Dispatchers.IO) {
+            val data = Http.get(context, "/api/message/unread-count") ?: JSONObject()
+            // Result<Long> 的 data 是数字，被 Http 包成 {"__array"?} 不会出现；这里兼容两种形态
+            data.optInt("value", 0)
+        }
+
+    suspend fun markAllRead(context: Context) = withContext(Dispatchers.IO) {
+        Http.put(context, "/api/message/read-all", null)
+    }
+
+    suspend fun markRead(context: Context, id: Long) = withContext(Dispatchers.IO) {
+        Http.put(context, "/api/message/$id/read", null)
+    }
+
+    private fun parseMenus(array: JSONArray?): List<MenuNode> {
+        if (array == null) return emptyList()
+        val list = mutableListOf<MenuNode>()
+        for (i in 0 until array.length()) {
+            val node = array.optJSONObject(i) ?: continue
+            list.add(
+                MenuNode(
+                    id = node.optLong("id"),
+                    name = node.optString("menuName"),
+                    path = node.optString("path"),
+                    icon = node.optString("icon"),
+                    children = parseMenus(node.optJSONArray("children"))
+                )
+            )
+        }
+        return list
+    }
+}

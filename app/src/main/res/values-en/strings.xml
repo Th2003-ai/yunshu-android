@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Yunshu Workbench</string>
+
+    <string name="login_title">Yunshu Workbench</string>
+    <string name="login_subtitle">All-in-one office platform · Mobile</string>
+    <string name="label_server">Server address</string>
+    <string name="label_username">Account</string>
+    <string name="label_password">Password</string>
+    <string name="hint_server">http://192.168.1.10:8080</string>
+    <string name="hint_username">Enter your account</string>
+    <string name="hint_password">Enter your password</string>
+    <string name="action_login">Sign in</string>
+    <string name="tip_server_required">Please fill in the server address</string>
+    <string name="tip_login_success">Signed in</string>
+    <string name="tip_server_format">Server address must start with http://</string>
+
+    <string name="nav_workbench">Workbench</string>
+    <string name="nav_todo">To-do</string>
+    <string name="nav_message">Messages</string>
+    <string name="nav_profile">Me</string>
+
+    <string name="workbench_greeting">Hello</string>
+    <string name="workbench_apps">apps</string>
+    <string name="workbench_empty">No apps yet, ask the admin for permissions</string>
+    <string name="workbench_todo_today">Today\'s to-do</string>
+    <string name="workbench_notice">Latest notice</string>
+
+    <string name="title_notice">Notices</string>
+    <string name="title_notice_detail">Notice detail</string>
+    <string name="notice_empty">No notices</string>
+    <string name="notice_offline">Cached offline</string>
+    <string name="notice_refresh">Refresh</string>
+
+    <string name="title_apply_list">My requests</string>
+    <string name="title_apply_submit">New request</string>
+    <string name="apply_submit">Submit</string>
+    <string name="apply_reason">Reason</string>
+    <string name="apply_goods_empty">Please maintain the supply catalog on the web side</string>
+    <string name="apply_quantity">Qty</string>
+    <string name="apply_no_selection">Please pick at least one item</string>
+    <string name="apply_success">Request submitted</string>
+    <string name="apply_empty">No request yet</string>
+
+    <string name="todo_pending">To approve</string>
+    <string name="todo_outbound">To deliver</string>
+    <string name="todo_mine">My requests</string>
+    <string name="todo_empty">Nothing to do</string>
+
+    <string name="message_empty">No messages</string>
+    <string name="message_read_all">Mark all read</string>
+    <string name="message_read_all_done">All marked as read</string>
+
+    <string name="profile_language">Language / 语言</string>
+    <string name="profile_server">Server</string>
+    <string name="profile_logout">Sign out</string>
+    <string name="profile_logout_confirm">Sign out now?</string>
+    <string name="profile_cache">Clear local cache</string>
+    <string name="profile_cache_done">Cache cleared</string>
+
+    <string name="logo_text">Y</string>
+    <string name="greet_morning">Good morning</string>
+    <string name="greet_noon">Good afternoon</string>
+    <string name="greet_afternoon">Good afternoon</string>
+    <string name="greet_evening">Good evening</string>
+    <string name="group_quick">Quick access</string>
+    <string name="app_planned">%1$s is available on the web version for now</string>
+
+    <string name="common_ok">OK</string>
+    <string name="common_cancel">Cancel</string>
+    <string name="common_loading">Loading…</string>
+    <string name="common_network_error">Network error, check server address and network</string>
+    <string name="common_empty">No data</string>
+    <string name="notify_channel_todo">To-do reminder</string>
+    <string name="notify_channel_todo_desc">Notify when new to-do arrives</string>
+    <string name="notify_new_todo">You have %1$d pending items</string>
+    <string name="message_all">All</string>
+    <string name="message_unread_only">Unread</string>
+    <string name="message_unread_count">%1$d unread</string>
+    <string name="message_mark_read">Mark read</string>
+    <string name="message_empty_hint">Approval results and notices will arrive here</string>
+    <string name="message_marked">Marked as read</string>
+    <string name="todo_hint">Tap a card above to switch type</string>
+    <string name="profile_settings">General</string>
+    <string name="profile_about">About Yunshu Workbench</string>
+    <string name="profile_version">Version %1$s</string>
+    <string name="profile_feedback">Feedback</string>
+    <string name="profile_feedback_done">Thanks for your feedback</string>
+    <string name="profile_lang_hint">Language changes take effect immediately</string>
+    <string name="profile_more">More</string>
+    <string name="demo_account">Demo account employee01 / emp123</string>
+</resources>

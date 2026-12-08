@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Yunshu Espace</string>
+
+    <string name="login_title">Yunshu Espace</string>
+    <string name="login_subtitle">Plateforme bureautique unifiée · Mobile</string>
+    <string name="label_server">Adresse du serveur</string>
+    <string name="label_username">Compte</string>
+    <string name="label_password">Mot de passe</string>
+    <string name="hint_server">http://192.168.1.10:8080</string>
+    <string name="hint_username">Saisissez votre compte</string>
+    <string name="hint_password">Saisissez votre mot de passe</string>
+    <string name="action_login">Connexion</string>
+    <string name="tip_server_required">Veuillez saisir l\'adresse du serveur</string>
+    <string name="tip_login_success">Connexion réussie</string>
+    <string name="tip_server_format">L\'adresse doit commencer par http://</string>
+
+    <string name="nav_workbench">Espace</string>
+    <string name="nav_todo">À faire</string>
+    <string name="nav_message">Messages</string>
+    <string name="nav_profile">Moi</string>
+
+    <string name="workbench_greeting">Bonjour</string>
+    <string name="workbench_apps">applications</string>
+    <string name="workbench_empty">Aucune application, demandez les droits à l\'administrateur</string>
+    <string name="workbench_todo_today">À faire aujourd\'hui</string>
+    <string name="workbench_notice">Dernière annonce</string>
+
+    <string name="title_notice">Annonces</string>
+    <string name="title_notice_detail">Détail de l\'annonce</string>
+    <string name="notice_empty">Aucune annonce</string>
+    <string name="notice_offline">Mis en cache hors ligne</string>
+    <string name="notice_refresh">Actualiser</string>
+
+    <string name="title_apply_list">Mes demandes</string>
+    <string name="title_apply_submit">Nouvelle demande</string>
+    <string name="apply_submit">Envoyer</string>
+    <string name="apply_reason">Motif</string>
+    <string name="apply_goods_empty">Veuillez gérer le catalogue sur le site web</string>
+    <string name="apply_quantity">Qté</string>
+    <string name="apply_no_selection">Sélectionnez au moins un article</string>
+    <string name="apply_success">Demande envoyée</string>
+    <string name="apply_empty">Aucune demande</string>
+
+    <string name="todo_pending">À approuver</string>
+    <string name="todo_outbound">À livrer</string>
+    <string name="todo_mine">Mes demandes</string>
+    <string name="todo_empty">Rien à faire</string>
+
+    <string name="message_empty">Aucun message</string>
+    <string name="message_read_all">Tout marquer comme lu</string>
+    <string name="message_read_all_done">Tout est marqué comme lu</string>
+
+    <string name="profile_language">Langue / 语言</string>
+    <string name="profile_server">Serveur</string>
+    <string name="profile_logout">Déconnexion</string>
+    <string name="profile_logout_confirm">Se déconnecter maintenant ?</string>
+    <string name="profile_cache">Vider le cache local</string>
+    <string name="profile_cache_done">Cache vidé</string>
+
+    <string name="logo_text">Y</string>
+    <string name="greet_morning">Bonjour</string>
+    <string name="greet_noon">Bon après-midi</string>
+    <string name="greet_afternoon">Bon après-midi</string>
+    <string name="greet_evening">Bonsoir</string>
+    <string name="group_quick">Accès rapide</string>
+    <string name="app_planned">%1$s est disponible sur la version web</string>
+
+    <string name="common_ok">OK</string>
+    <string name="common_cancel">Annuler</string>
+    <string name="common_loading">Chargement…</string>
+    <string name="common_network_error">Erreur réseau, vérifiez l\'adresse du serveur</string>
+    <string name="common_empty">Aucune donnée</string>
+    <string name="notify_channel_todo">Rappel des tâches</string>
+    <string name="notify_channel_todo_desc">Notifier lorsqu\'une tâche arrive</string>
+    <string name="notify_new_todo">Vous avez %1$d tâches en attente</string>
+    <string name="message_all">Tous</string>
+    <string name="message_unread_only">Non lus</string>
+    <string name="message_unread_count">%1$d non lus</string>
+    <string name="message_mark_read">Marquer comme lu</string>
+    <string name="message_empty_hint">Les résultats d\'approbation et les annonces arriveront ici</string>
+    <string name="message_marked">Marqué comme lu</string>
+    <string name="todo_hint">Touchez une carte pour changer de type</string>
+    <string name="profile_settings">Général</string>
+    <string name="profile_about">À propos de Yunshu</string>
+    <string name="profile_version">Version %1$s</string>
+    <string name="profile_feedback">Avis</string>
+    <string name="profile_feedback_done">Merci pour votre avis</string>
+    <string name="profile_lang_hint">Le changement de langue est immédiat</string>
+    <string name="profile_more">Plus</string>
+    <string name="demo_account">Compte démo employee01 / emp123</string>
+</resources>

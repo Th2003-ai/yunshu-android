@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+
+    <!-- 与网页端设计令牌保持一致 -->
+    <color name="brand">#2B6CF6</color>
+    <color name="brand_dark">#1E52C8</color>
+    <color name="brand_soft">#EEF4FF</color>
+    <color name="page_bg">#F5F7FB</color>
+    <color name="card_border">#EEF2F8</color>
+    <color name="text_main">#1D2733</color>
+    <color name="text_sub">#7A8699</color>
+    <color name="danger">#E5484D</color>
+
+    <!-- 分组强调色：不同分组用不同色，避免整屏一片蓝 -->
+    <color name="accent_blue">#2B6CF6</color>
+    <color name="accent_violet">#7B5BF2</color>
+    <color name="accent_teal">#0EA5A5</color>
+    <color name="accent_orange">#F0872B</color>
+    <color name="accent_pink">#E0559B</color>
+    <color name="accent_green">#22A06B</color>
+    <color name="accent_cyan">#0E9BD6</color>
+</resources>

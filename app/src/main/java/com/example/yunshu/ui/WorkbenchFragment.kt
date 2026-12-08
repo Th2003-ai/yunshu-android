@@ -1,0 +1,212 @@
+package com.example.yunshu.ui
+
+import android.content.Intent
+import android.os.Bundle
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
+import android.widget.GridLayout
+import android.widget.ImageView
+import android.widget.TextView
+import android.widget.Toast
+import androidx.core.content.ContextCompat
+import androidx.fragment.app.Fragment
+import androidx.lifecycle.lifecycleScope
+import com.example.yunshu.R
+import com.example.yunshu.data.Prefs
+import com.example.yunshu.databinding.FragmentWorkbenchBinding
+import com.example.yunshu.model.MenuNode
+import com.example.yunshu.net.Repo
+import kotlinx.coroutines.launch
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
+
+/**
+ * 工作台：按后端下发的菜单动态生成应用宫格（与网页端同源），
+ * 点击应用按 path 路由到对应页面。
+ */
+class WorkbenchFragment : Fragment() {
+
+    private var _binding: FragmentWorkbenchBinding? = null
+    private val binding get() = _binding!!
+
+    override fun onCreateView(
+        inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?
+    ): View {
+        _binding = FragmentWorkbenchBinding.inflate(inflater, container, false)
+        return binding.root
+    }
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+        renderUser()
+        binding.cardNotice.setOnClickListener {
+            startActivity(Intent(requireContext(), NoticeListActivity::class.java))
+        }
+        loadData()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        loadTodo()
+    }
+
+    private fun renderUser() {
+        val ctx = requireContext()
+        val nickname = Prefs.nickname(ctx)
+        val dept = Prefs.dept(ctx)
+        val roles = Prefs.roles(ctx)
+        val hour = SimpleDateFormat("HH", Locale.getDefault()).format(Date()).toInt()
+        val greet = when (hour) {
+            in 5..11 -> getString(R.string.greet_morning)
+            in 12..13 -> getString(R.string.greet_noon)
+            in 14..18 -> getString(R.string.greet_afternoon)
+            else -> getString(R.string.greet_evening)
+        }
+        binding.tvGreeting.text = "$greet，$nickname"
+        binding.tvSub.text = listOf(dept, roles).filter { it.isNotEmpty() }.joinToString(" · ")
+        binding.tvAvatar.text = nickname.take(1).ifEmpty { "云" }
+        binding.tvTodoBadge.visibility = View.GONE
+    }
+
+    private fun loadData() {
+        viewLifecycleOwner.lifecycleScope.launch {
+            try {
+                val me = Repo.me(requireContext())
+                renderGroups(me.menus)
+                val (notices, _) = Repo.notices(requireContext(), 1, 1)
+                binding.tvNoticeTitle.text =
+                    notices.firstOrNull()?.title ?: getString(R.string.notice_empty)
+            } catch (e: Exception) {
+                binding.tvEmpty.visibility = View.VISIBLE
+                binding.tvEmpty.text = e.message
+            }
+        }
+        loadTodo()
+    }
+
+    private fun loadTodo() {
+        viewLifecycleOwner.lifecycleScope.launch {
+            try {
+                val summary = Repo.todoSummary(requireContext())
+                binding.tvTodoBadge.visibility = if (summary.total > 0) View.VISIBLE else View.GONE
+                binding.tvTodoBadge.text = summary.total.toString()
+            } catch (_: Exception) {
+                // 忽略：待办数量拉不到不影响工作台
+            }
+        }
+    }
+    /** 把菜单树渲染成「分组标题 + 宫格」，每个应用一个颜色 */
+
+    /** 把菜单树渲染成「分组标题 + 4 列宫格」，每个应用一个颜色 */
+    private fun renderGroups(menus: List<MenuNode>) {
+        val container = binding.groupsContainer
+        container.removeAllViews()
+        val loose = mutableListOf<MenuNode>()
+        var count = 0
+
+        menus.forEach { node ->
+            val apps = if (node.children.isNotEmpty()) node.children else {
+                // 根级就是叶子菜单时收进「快捷入口」
+                loose.add(node)
+                emptyList()
+            }
+            if (apps.isNotEmpty()) {
+                container.addView(buildGroup(node.name, apps))
+                count += apps.size
+            }
+        }
+        if (loose.isNotEmpty()) {
+            container.addView(buildGroup(getString(R.string.group_quick), loose))
+            count += loose.size
+        }
+        binding.tvEmpty.visibility = if (count == 0) View.VISIBLE else View.GONE
+    }
+
+    /** 顶部常用应用快捷条：取菜单里前 6 个应用 */
+    private fun colorFor(app: MenuNode): Int {
+        val palette = intArrayOf(
+            R.color.accent_blue, R.color.accent_violet, R.color.accent_teal,
+            R.color.accent_orange, R.color.accent_pink, R.color.accent_green,
+            R.color.accent_cyan, R.color.danger
+        )
+        val idx = (app.name.hashCode() and 0x7FFFFFFF) % palette.size
+        return ContextCompat.getColor(requireContext(), palette[idx])
+    }
+
+    private fun buildGroup(title: String, apps: List<MenuNode>): View {
+        val item = layoutInflater.inflate(R.layout.item_group, binding.groupsContainer, false)
+        item.findViewById<TextView>(R.id.tvGroup).text = title
+        item.findViewById<TextView>(R.id.tvCount).text = "${apps.size} 个"
+        val grid = item.findViewById<GridLayout>(R.id.grid)
+        // 应用少于 4 个时按实际数量分列，撑满卡片宽度，避免右侧留白
+        grid.columnCount = if (apps.size >= 4) 4 else maxOf(2, apps.size)
+        apps.forEach { app ->
+            val cell = layoutInflater.inflate(R.layout.item_app, grid, false)
+            val color = colorFor(app)
+            val ivIcon = cell.findViewById<ImageView>(R.id.ivIcon)
+            ivIcon.setImageResource(iconOf(app))
+            // 实色底 + 白色图标，比浅底彩图更醒目
+            ivIcon.imageTintList =
+                android.content.res.ColorStateList.valueOf(ContextCompat.getColor(requireContext(), R.color.white))
+            ivIcon.backgroundTintList = android.content.res.ColorStateList.valueOf(color)
+            cell.findViewById<TextView>(R.id.tvName).text = app.name
+            cell.setOnClickListener { open(app) }
+            grid.addView(cell)
+        }
+        return item
+    }
+
+    private fun withAlpha(color: Int, alpha: Float): Int =
+        (color and 0x00FFFFFF) or ((alpha * 255).toInt() shl 24)
+
+    /** 菜单 path → 图标；菜单里只存了名字，这里按路径前缀映射 */
+    private fun iconOf(app: MenuNode): Int {
+        val path = app.path
+        val name = app.name
+        return when {
+            path.startsWith("/apply/create") -> R.drawable.ic_app_edit
+            path.startsWith("/apply") -> R.drawable.ic_app_list
+            path.startsWith("/notice") -> R.drawable.ic_app_bell
+            path.startsWith("/meeting") -> R.drawable.ic_app_office
+            path.startsWith("/todo") -> R.drawable.ic_app_task
+            path.startsWith("/hr/employee") || path.startsWith("/hr/org") -> R.drawable.ic_app_person
+            path.startsWith("/hr/attendance") -> R.drawable.ic_app_clock
+            path.startsWith("/hr/training") || path.startsWith("/hr/salary") -> R.drawable.ic_app_calendar
+            path.startsWith("/hr/apply") || path.startsWith("/biz") -> R.drawable.ic_app_edit
+            path.startsWith("/hr/my") || path.startsWith("/hr/certificate") -> R.drawable.ic_app_list
+            path.startsWith("/collab/doc") || path.startsWith("/collab/mail") -> R.drawable.ic_app_mail
+            path.startsWith("/collab/task") || path.startsWith("/collab/schedule") -> R.drawable.ic_app_task
+            path.startsWith("/stock") || path.startsWith("/asset") -> R.drawable.ic_app_grid
+            path.startsWith("/approval") -> R.drawable.ic_app_task
+            name.contains("考勤") -> R.drawable.ic_app_clock
+            name.contains("公告") -> R.drawable.ic_app_bell
+            name.contains("会议") -> R.drawable.ic_app_office
+            name.contains("申请") -> R.drawable.ic_app_edit
+            else -> R.drawable.ic_app_default
+        }
+    }
+
+
+    private fun open(app: MenuNode) {
+        val path = app.path
+        when {
+            path.startsWith("/notice") -> startActivity(Intent(requireContext(), NoticeListActivity::class.java))
+            path == "/apply/create" -> startActivity(Intent(requireContext(), ApplySubmitActivity::class.java))
+            path.startsWith("/apply") -> startActivity(Intent(requireContext(), ApplyListActivity::class.java))
+            path.startsWith("/todo") -> (activity as? MainActivity)?.switchTab(R.id.nav_todo)
+            path.startsWith("/hr/apply") || path.startsWith("/biz") ->
+                startActivity(Intent(requireContext(), ApplySubmitActivity::class.java).putExtra("path", path))
+            path.startsWith("/hr/my") -> startActivity(Intent(requireContext(), ApplyListActivity::class.java))
+            else -> toast(getString(R.string.app_planned, app.name))
+        }
+    }
+
+    private fun toast(text: String) = Toast.makeText(requireContext(), text, Toast.LENGTH_SHORT).show()
+
+    override fun onDestroyView() {
+        super.onDestroyView()
+        _binding = null
+    }
+}
