@@ -69,6 +69,7 @@
     <string name="common_ok">OK</string>
     <string name="common_cancel">Cancel</string>
     <string name="common_loading">Loading…</string>
+    <string name="common_login_expired">Session expired, please sign in again</string>
     <string name="common_network_error">Network error, check server address and network</string>
     <string name="common_empty">No data</string>
     <string name="notify_channel_todo">To-do reminder</string>

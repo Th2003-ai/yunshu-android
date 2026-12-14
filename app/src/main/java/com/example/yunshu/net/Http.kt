@@ -1,8 +1,10 @@
 package com.example.yunshu.net
 
 import android.content.Context
+import android.content.Intent
 import com.example.yunshu.R
 import com.example.yunshu.data.Prefs
+import com.example.yunshu.ui.LoginActivity
 import org.json.JSONArray
 import org.json.JSONObject
 import java.io.BufferedReader
@@ -56,7 +58,15 @@ object Http {
                 BufferedReader(InputStreamReader(it, Charsets.UTF_8)).use { r -> r.readText() }
             }.orEmpty()
 
-            if (code == 401) throw ApiException(context.getString(R.string.common_network_error))
+            if (code == 401) {
+                // 令牌过期：清本地会话并回登录页，否则用户只会看到"网络异常"
+                Prefs.clearSession(context)
+                context.startActivity(
+                    Intent(context, LoginActivity::class.java)
+                        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
+                )
+                throw ApiException(context.getString(R.string.common_login_expired))
+            }
             if (text.isBlank()) return null
 
             val json = JSONObject(text)

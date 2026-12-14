@@ -78,6 +78,7 @@
     <string name="common_ok">确定</string>
     <string name="common_cancel">取消</string>
     <string name="common_loading">加载中…</string>
+    <string name="common_login_expired">登录已过期，请重新登录</string>
     <string name="common_network_error">网络异常，请检查服务器地址与网络</string>
     <string name="common_empty">暂无数据</string>
     <string name="notify_channel_todo">待办提醒</string>
