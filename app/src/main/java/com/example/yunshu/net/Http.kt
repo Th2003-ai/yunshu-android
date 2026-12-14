@@ -31,6 +31,8 @@ object Http {
     fun put(context: Context, path: String, body: JSONObject?): JSONObject? =
         request(context, "PUT", path, body)
 
+    fun delete(context: Context, path: String): JSONObject? = request(context, "DELETE", path, null)
+
     private fun request(context: Context, method: String, path: String, body: JSONObject?): JSONObject? {
         val base = Prefs.server(context)
         val url = URL(base + path)

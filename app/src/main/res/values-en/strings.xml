@@ -90,4 +90,82 @@
     <string name="profile_lang_hint">Language changes take effect immediately</string>
     <string name="profile_more">More</string>
     <string name="demo_account">Demo account employee01 / emp123</string>
+
+    <!-- Apply -->
+    <string name="hr_apply_title">New request</string>
+    <string name="hr_apply_type">Type</string>
+    <string name="hr_apply_field_title">Title</string>
+    <string name="hr_apply_field_reason">Reason / description</string>
+    <string name="hr_apply_submit">Submit</string>
+    <string name="hr_apply_hint">Submitted requests go to the approval center</string>
+    <string name="hr_apply_ok">Request submitted</string>
+    <string name="hr_field_start">Start time</string>
+    <string name="hr_field_end">End time</string>
+    <string name="hr_field_place_trip">Destination</string>
+    <string name="hr_field_seal">Seal type</string>
+    <string name="hr_field_copies">Copies</string>
+    <string name="hr_field_goods_buy">Item name</string>
+    <string name="hr_field_qty">Quantity</string>
+    <string name="hr_field_amount_expense">Amount (CNY)</string>
+    <string name="hr_field_amount_borrow">Amount (CNY)</string>
+    <string name="hr_field_invoice">Invoice title / vendor</string>
+    <string name="hr_field_system">System / account</string>
+    <string name="hr_field_device">Device name</string>
+    <string name="hr_field_cert_type">Certificate type</string>
+    <string name="hr_field_candidate">Candidate</string>
+    <string name="hr_field_position">Position</string>
+
+    <string name="my_hr_apply_title">My requests</string>
+    <string name="my_hr_apply_empty">No requests yet</string>
+    <string name="my_hr_apply_reason">Reason</string>
+    <string name="my_hr_apply_approver">Approver</string>
+    <string name="my_hr_apply_remark">Approval comment</string>
+
+    <string name="att_title">Attendance</string>
+    <string name="att_check_in">Check in</string>
+    <string name="att_check_out">Check out</string>
+    <string name="att_month_records">This month</string>
+    <string name="att_empty">No attendance records this month</string>
+    <string name="att_rule">In %1$s · Out %2$s</string>
+    <string name="att_none">Not checked in today</string>
+    <string name="att_in_at">In %1$s</string>
+    <string name="att_out_at">Out %1$s</string>
+    <string name="att_checked_in">Checked in</string>
+    <string name="att_checked_out">Checked out</string>
+
+    <string name="mt_title">Meeting rooms</string>
+    <string name="mt_pick_date">Pick date</string>
+    <string name="mt_rooms">Rooms</string>
+    <string name="mt_bookings">Bookings of the day</string>
+    <string name="mt_empty">No booking for this day</string>
+    <string name="mt_book">Book</string>
+    <string name="mt_cancel">Cancel</string>
+    <string name="mt_cancel_dialog">Close</string>
+    <string name="mt_field_title">Subject</string>
+    <string name="mt_field_start">Start</string>
+    <string name="mt_field_end">End</string>
+    <string name="mt_ok">Book</string>
+    <string name="mt_need_title">Please fill the subject</string>
+    <string name="mt_capacity">Seats %1$d</string>
+    <string name="mt_room_status">%1$d booked</string>
+    <string name="mt_booked">Booked</string>
+    <string name="mt_cancelled">Cancelled</string>
+
+    <string name="salary_title">Payslip</string>
+    <string name="salary_net">Net</string>
+    <string name="salary_base">Base</string>
+    <string name="salary_bonus">Bonus</string>
+    <string name="salary_deduction">Deduction</string>
+    <string name="salary_social">Insurance</string>
+    <string name="salary_empty">No payslip yet</string>
+
+    <string name="training_title">Training</string>
+    <string name="training_signup">Sign up</string>
+    <string name="training_cancel">Cancel signup</string>
+    <string name="training_done">Finished</string>
+    <string name="training_open">Open</string>
+    <string name="training_empty">No course yet</string>
+    <string name="training_signup_count">%1$d / %2$d signed up</string>
+    <string name="training_signed">Signed up</string>
+    <string name="training_cancelled">Signup cancelled</string>
 </resources>

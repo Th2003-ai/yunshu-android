@@ -125,6 +125,178 @@ data class MessageItem(
     }
 }
 
+/** 通用申请的 15 种类型（/api/hr/apply/types） */
+data class ApplyTypeOption(val value: Int, val label: String) {
+    companion object {
+        fun from(json: JSONObject) =
+            ApplyTypeOption(json.optInt("value"), json.optString("label"))
+    }
+}
+
+/** 通用申请单（请假/加班/出差/报销/报修…共用一张表） */
+data class HrApplyItem(
+    val id: Long,
+    val applyNo: String,
+    val applyType: Int,
+    val typeName: String,
+    val title: String,
+    val reason: String,
+    val statusName: String,
+    val approverName: String,
+    val approveRemark: String,
+    val createTime: String
+) {
+    companion object {
+        fun from(json: JSONObject) = HrApplyItem(
+            id = json.optLong("id"),
+            applyNo = json.optString("applyNo"),
+            applyType = json.optInt("applyType"),
+            typeName = json.optString("typeName"),
+            title = json.optString("title"),
+            reason = json.optString("reason"),
+            statusName = json.optString("statusName"),
+            approverName = json.optString("approverName"),
+            approveRemark = json.optString("approveRemark"),
+            createTime = json.optString("createTime").replace("T", " ")
+        )
+    }
+}
+
+/** 考勤记录行 */
+data class AttendanceItem(
+    val date: String,
+    val checkIn: String,
+    val checkOut: String,
+    val status: Int,
+    val statusName: String
+) {
+    companion object {
+        fun from(json: JSONObject) = AttendanceItem(
+            date = json.optString("attendDate"),
+            checkIn = json.optString("checkIn").replace("T", " ").takeLast(8).let {
+                if (it.length == 8) it.substring(0, 5) else ""
+            },
+            checkOut = json.optString("checkOut").replace("T", " ").takeLast(8).let {
+                if (it.length == 8) it.substring(0, 5) else ""
+            },
+            status = json.optInt("status"),
+            statusName = json.optString("statusName")
+        )
+    }
+}
+
+/** 今日考勤：record 可能为 null */
+data class AttendanceToday(val today: String, val workStart: String, val workEnd: String, val record: AttendanceItem?) {
+    companion object {
+        fun from(json: JSONObject) = AttendanceToday(
+            today = json.optString("today"),
+            workStart = json.optString("workStart"),
+            workEnd = json.optString("workEnd"),
+            record = json.optJSONObject("record")?.let { AttendanceItem.from(it) }
+        )
+    }
+}
+
+data class MeetingRoomItem(
+    val id: Long,
+    val roomName: String,
+    val location: String,
+    val capacity: Int,
+    val facility: String
+) {
+    companion object {
+        fun from(json: JSONObject) = MeetingRoomItem(
+            id = json.optLong("id"),
+            roomName = json.optString("roomName"),
+            location = json.optString("location"),
+            capacity = json.optInt("capacity"),
+            facility = json.optString("facility")
+        )
+    }
+}
+
+data class BookingItem(
+    val id: Long,
+    val roomId: Long,
+    val roomName: String,
+    val title: String,
+    val userName: String,
+    val date: String,
+    val startTime: String,
+    val endTime: String,
+    val timeRange: String,
+    val status: Int,
+    val statusName: String
+) {
+    companion object {
+        fun from(json: JSONObject) = BookingItem(
+            id = json.optLong("id"),
+            roomId = json.optLong("roomId"),
+            roomName = json.optString("roomName"),
+            title = json.optString("title"),
+            userName = json.optString("userName"),
+            date = json.optString("bookDate"),
+            startTime = json.optString("startTime"),
+            endTime = json.optString("endTime"),
+            timeRange = json.optString("timeRange").ifEmpty {
+                "${json.optString("startTime")}-${json.optString("endTime")}"
+            },
+            status = json.optInt("status", 1),
+            statusName = json.optString("statusName")
+        )
+    }
+}
+
+data class SalaryItem(
+    val id: Long,
+    val month: String,
+    val baseSalary: Double,
+    val bonus: Double,
+    val deduction: Double,
+    val socialSecurity: Double,
+    val netSalary: Double,
+    val remark: String
+) {
+    companion object {
+        fun from(json: JSONObject) = SalaryItem(
+            id = json.optLong("id"),
+            month = json.optString("salaryMonth"),
+            baseSalary = json.optDouble("baseSalary", 0.0),
+            bonus = json.optDouble("bonus", 0.0),
+            deduction = json.optDouble("deduction", 0.0),
+            socialSecurity = json.optDouble("socialSecurity", 0.0),
+            netSalary = json.optDouble("netSalary", 0.0),
+            remark = json.optString("remark")
+        )
+    }
+}
+
+data class TrainingItem(
+    val id: Long,
+    val title: String,
+    val lecturer: String,
+    val startTime: String,
+    val place: String,
+    val capacity: Int,
+    val signupCount: Int,
+    val status: Int,
+    val joined: Boolean
+) {
+    companion object {
+        fun from(json: JSONObject) = TrainingItem(
+            id = json.optLong("id"),
+            title = json.optString("title"),
+            lecturer = json.optString("lecturer"),
+            startTime = json.optString("startTime").replace("T", " "),
+            place = json.optString("place"),
+            capacity = json.optInt("capacity"),
+            signupCount = json.optInt("signupCount"),
+            status = json.optInt("status"),
+            joined = json.optBoolean("joined")
+        )
+    }
+}
+
 /** 待办汇总，字段与后端 /api/todo/summary 一致 */
 data class TodoSummary(val approval: Int, val outbound: Int, val mine: Int) {
     val total: Int get() = approval + outbound

@@ -31,6 +31,12 @@
         <activity android:name=".ui.NoticeDetailActivity" android:exported="false" />
         <activity android:name=".ui.ApplyListActivity" android:exported="false" />
         <activity android:name=".ui.ApplySubmitActivity" android:exported="false" />
+        <activity android:name=".ui.HrApplyActivity" android:exported="false" />
+        <activity android:name=".ui.HrApplyListActivity" android:exported="false" />
+        <activity android:name=".ui.AttendanceActivity" android:exported="false" />
+        <activity android:name=".ui.MeetingActivity" android:exported="false" />
+        <activity android:name=".ui.SalaryActivity" android:exported="false" />
+        <activity android:name=".ui.TrainingActivity" android:exported="false" />
 
         <service android:name=".service.TodoPollService" android:exported="false" />
     </application>

@@ -90,4 +90,82 @@
     <string name="profile_lang_hint">Le changement de langue est immédiat</string>
     <string name="profile_more">Plus</string>
     <string name="demo_account">Compte démo employee01 / emp123</string>
+
+    <!-- Demande -->
+    <string name="hr_apply_title">Nouvelle demande</string>
+    <string name="hr_apply_type">Type</string>
+    <string name="hr_apply_field_title">Titre</string>
+    <string name="hr_apply_field_reason">Motif / description</string>
+    <string name="hr_apply_submit">Envoyer</string>
+    <string name="hr_apply_hint">La demande part au centre d\'approbation</string>
+    <string name="hr_apply_ok">Demande envoyée</string>
+    <string name="hr_field_start">Début</string>
+    <string name="hr_field_end">Fin</string>
+    <string name="hr_field_place_trip">Destination</string>
+    <string name="hr_field_seal">Type de sceau</string>
+    <string name="hr_field_copies">Copies</string>
+    <string name="hr_field_goods_buy">Article</string>
+    <string name="hr_field_qty">Quantité</string>
+    <string name="hr_field_amount_expense">Montant (CNY)</string>
+    <string name="hr_field_amount_borrow">Montant (CNY)</string>
+    <string name="hr_field_invoice">Titre / fournisseur</string>
+    <string name="hr_field_system">Système / compte</string>
+    <string name="hr_field_device">Appareil</string>
+    <string name="hr_field_cert_type">Type de certificat</string>
+    <string name="hr_field_candidate">Candidat</string>
+    <string name="hr_field_position">Poste</string>
+
+    <string name="my_hr_apply_title">Mes demandes</string>
+    <string name="my_hr_apply_empty">Aucune demande</string>
+    <string name="my_hr_apply_reason">Motif</string>
+    <string name="my_hr_apply_approver">Approbateur</string>
+    <string name="my_hr_apply_remark">Commentaire</string>
+
+    <string name="att_title">Pointage</string>
+    <string name="att_check_in">Arrivée</string>
+    <string name="att_check_out">Départ</string>
+    <string name="att_month_records">Ce mois</string>
+    <string name="att_empty">Aucun pointage ce mois</string>
+    <string name="att_rule">Arrivée %1$s · Départ %2$s</string>
+    <string name="att_none">Pas encore pointé</string>
+    <string name="att_in_at">Arrivée %1$s</string>
+    <string name="att_out_at">Départ %1$s</string>
+    <string name="att_checked_in">Arrivée pointée</string>
+    <string name="att_checked_out">Départ pointé</string>
+
+    <string name="mt_title">Salles de réunion</string>
+    <string name="mt_pick_date">Choisir une date</string>
+    <string name="mt_rooms">Salles</string>
+    <string name="mt_bookings">Réservations du jour</string>
+    <string name="mt_empty">Aucune réservation ce jour</string>
+    <string name="mt_book">Réserver</string>
+    <string name="mt_cancel">Annuler</string>
+    <string name="mt_cancel_dialog">Fermer</string>
+    <string name="mt_field_title">Objet</string>
+    <string name="mt_field_start">Début</string>
+    <string name="mt_field_end">Fin</string>
+    <string name="mt_ok">Réserver</string>
+    <string name="mt_need_title">Saisissez l\'objet</string>
+    <string name="mt_capacity">%1$d places</string>
+    <string name="mt_room_status">%1$d réservée(s)</string>
+    <string name="mt_booked">Réservé</string>
+    <string name="mt_cancelled">Annulé</string>
+
+    <string name="salary_title">Fiche de paie</string>
+    <string name="salary_net">Net</string>
+    <string name="salary_base">Base</string>
+    <string name="salary_bonus">Prime</string>
+    <string name="salary_deduction">Retenue</string>
+    <string name="salary_social">Charges</string>
+    <string name="salary_empty">Aucune fiche</string>
+
+    <string name="training_title">Formation</string>
+    <string name="training_signup">S\'inscrire</string>
+    <string name="training_cancel">Se désinscrire</string>
+    <string name="training_done">Terminé</string>
+    <string name="training_open">Ouvert</string>
+    <string name="training_empty">Aucun cours</string>
+    <string name="training_signup_count">%1$d / %2$d inscrits</string>
+    <string name="training_signed">Inscrit</string>
+    <string name="training_cancelled">Inscription annulée</string>
 </resources>

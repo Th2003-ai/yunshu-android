@@ -3,6 +3,14 @@ package com.example.yunshu.net
 import android.content.Context
 import com.example.yunshu.data.Prefs
 import com.example.yunshu.model.ApplyItem
+import com.example.yunshu.model.ApplyTypeOption
+import com.example.yunshu.model.AttendanceItem
+import com.example.yunshu.model.AttendanceToday
+import com.example.yunshu.model.BookingItem
+import com.example.yunshu.model.HrApplyItem
+import com.example.yunshu.model.MeetingRoomItem
+import com.example.yunshu.model.SalaryItem
+import com.example.yunshu.model.TrainingItem
 import com.example.yunshu.model.GoodsItem
 import com.example.yunshu.model.MenuNode
 import com.example.yunshu.model.MessageItem
@@ -146,6 +154,102 @@ object Repo {
 
     suspend fun markRead(context: Context, id: Long) = withContext(Dispatchers.IO) {
         Http.put(context, "/api/message/$id/read", null)
+    }
+
+    // ===== 通用申请（15 类：请假/加班/调休/外出/出差/用章/采购/报销/借款/发票/报修/账号/设备/证明/内推）=====
+
+    suspend fun applyTypes(context: Context): List<ApplyTypeOption> =
+        withContext(Dispatchers.IO) {
+            val data = Http.get(context, "/api/hr/apply/types") ?: JSONObject()
+            val array = data.optJSONArray("__array") ?: JSONArray()
+            (0 until array.length()).map { ApplyTypeOption.from(array.getJSONObject(it)) }
+        }
+
+    suspend fun submitHrApply(context: Context, body: JSONObject): Long =
+        withContext(Dispatchers.IO) {
+            val data = Http.post(context, "/api/hr/apply/submit", body) ?: JSONObject()
+            data.optLong("id")
+        }
+
+    suspend fun myHrApplies(context: Context, page: Int = 1, size: Int = 20): Pair<List<HrApplyItem>, Int> =
+        withContext(Dispatchers.IO) {
+            val data = Http.get(context, "/api/hr/apply/my?page=$page&size=$size") ?: JSONObject()
+            val records = data.optJSONArray("records")
+            val list = mutableListOf<HrApplyItem>()
+            if (records != null) for (i in 0 until records.length()) list.add(HrApplyItem.from(records.getJSONObject(i)))
+            list to data.optInt("total")
+        }
+
+    // ===== 考勤打卡 =====
+
+    suspend fun attendanceToday(context: Context): AttendanceToday =
+        withContext(Dispatchers.IO) {
+            AttendanceToday.from(Http.get(context, "/api/hr/attendance/today") ?: JSONObject())
+        }
+
+    suspend fun checkIn(context: Context) = withContext(Dispatchers.IO) {
+        Http.post(context, "/api/hr/attendance/check-in", null)
+    }
+
+    suspend fun checkOut(context: Context) = withContext(Dispatchers.IO) {
+        Http.post(context, "/api/hr/attendance/check-out", null)
+    }
+
+    suspend fun attendanceList(context: Context, month: String): List<AttendanceItem> =
+        withContext(Dispatchers.IO) {
+            val data = Http.get(context, "/api/hr/attendance/list?month=$month&page=1&size=31") ?: JSONObject()
+            val records = data.optJSONArray("records") ?: JSONArray()
+            (0 until records.length()).map { AttendanceItem.from(records.getJSONObject(it)) }
+        }
+
+    // ===== 会议室预订 =====
+
+    suspend fun meetingRooms(context: Context): List<MeetingRoomItem> =
+        withContext(Dispatchers.IO) {
+            val data = Http.get(context, "/api/meeting/rooms") ?: JSONObject()
+            val array = data.optJSONArray("__array") ?: JSONArray()
+            (0 until array.length()).map { MeetingRoomItem.from(array.getJSONObject(it)) }
+        }
+
+    suspend fun meetingBookings(context: Context, date: String): List<BookingItem> =
+        withContext(Dispatchers.IO) {
+            val data = Http.get(context, "/api/meeting/bookings?date=$date&page=1&size=50") ?: JSONObject()
+            val records = data.optJSONArray("records") ?: JSONArray()
+            (0 until records.length()).map { BookingItem.from(records.getJSONObject(it)) }
+        }
+
+    suspend fun createBooking(context: Context, body: JSONObject): Long =
+        withContext(Dispatchers.IO) {
+            val data = Http.post(context, "/api/meeting/bookings", body) ?: JSONObject()
+            data.optLong("id")
+        }
+
+    suspend fun cancelBooking(context: Context, id: Long) = withContext(Dispatchers.IO) {
+        Http.delete(context, "/api/meeting/bookings/$id")
+    }
+
+    // ===== 工资条 / 培训 =====
+
+    suspend fun mySalaries(context: Context): List<SalaryItem> =
+        withContext(Dispatchers.IO) {
+            val data = Http.get(context, "/api/hr/salary/my") ?: JSONObject()
+            val array = data.optJSONArray("__array") ?: JSONArray()
+            (0 until array.length()).map { SalaryItem.from(array.getJSONObject(it)) }
+        }
+
+    suspend fun trainings(context: Context): List<TrainingItem> =
+        withContext(Dispatchers.IO) {
+            val data = Http.get(context, "/api/hr/training/list?page=1&size=50") ?: JSONObject()
+            val records = data.optJSONArray("records") ?: JSONArray()
+            (0 until records.length()).map { TrainingItem.from(records.getJSONObject(it)) }
+        }
+
+    suspend fun signupTraining(context: Context, id: Long) = withContext(Dispatchers.IO) {
+        Http.post(context, "/api/hr/training/$id/signup", null)
+    }
+
+    suspend fun cancelTraining(context: Context, id: Long) = withContext(Dispatchers.IO) {
+        Http.delete(context, "/api/hr/training/$id/signup")
     }
 
     private fun parseMenus(array: JSONArray?): List<MenuNode> {

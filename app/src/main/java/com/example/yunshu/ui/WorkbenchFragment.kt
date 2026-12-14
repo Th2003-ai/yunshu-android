@@ -171,11 +171,11 @@ class WorkbenchFragment : Fragment() {
             path.startsWith("/notice") -> R.drawable.ic_app_bell
             path.startsWith("/meeting") -> R.drawable.ic_app_office
             path.startsWith("/todo") -> R.drawable.ic_app_task
-            path.startsWith("/hr/employee") || path.startsWith("/hr/org") -> R.drawable.ic_app_person
-            path.startsWith("/hr/attendance") -> R.drawable.ic_app_clock
-            path.startsWith("/hr/training") || path.startsWith("/hr/salary") -> R.drawable.ic_app_calendar
-            path.startsWith("/hr/apply") || path.startsWith("/biz") -> R.drawable.ic_app_edit
-            path.startsWith("/hr/my") || path.startsWith("/hr/certificate") -> R.drawable.ic_app_list
+            path.contains("/hr/employee") || path.contains("/hr/org") -> R.drawable.ic_app_person
+            path.contains("attendance") -> R.drawable.ic_app_clock
+            path.contains("training") || path.contains("salary") -> R.drawable.ic_app_calendar
+            path.contains("/hr/apply") || path.contains("/biz") -> R.drawable.ic_app_edit
+            path.contains("/hr/my") || path.contains("certificate") || path.contains("referral") -> R.drawable.ic_app_list
             path.startsWith("/collab/doc") || path.startsWith("/collab/mail") -> R.drawable.ic_app_mail
             path.startsWith("/collab/task") || path.startsWith("/collab/schedule") -> R.drawable.ic_app_task
             path.startsWith("/stock") || path.startsWith("/asset") -> R.drawable.ic_app_grid
@@ -191,14 +191,25 @@ class WorkbenchFragment : Fragment() {
 
     private fun open(app: MenuNode) {
         val path = app.path
+        val go = { cls: Class<*>, extra: String? ->
+            val i = Intent(requireContext(), cls)
+            if (extra != null) i.putExtra("path", extra)
+            startActivity(i)
+        }
         when {
-            path.startsWith("/notice") -> startActivity(Intent(requireContext(), NoticeListActivity::class.java))
-            path == "/apply/create" -> startActivity(Intent(requireContext(), ApplySubmitActivity::class.java))
-            path.startsWith("/apply") -> startActivity(Intent(requireContext(), ApplyListActivity::class.java))
+            path.startsWith("/notice") -> go(NoticeListActivity::class.java, null)
+            path == "/apply/create" -> go(ApplySubmitActivity::class.java, null)
+            path.startsWith("/apply") -> go(ApplyListActivity::class.java, null)
             path.startsWith("/todo") -> (activity as? MainActivity)?.switchTab(R.id.nav_todo)
-            path.startsWith("/hr/apply") || path.startsWith("/biz") ->
-                startActivity(Intent(requireContext(), ApplySubmitActivity::class.java).putExtra("path", path))
-            path.startsWith("/hr/my") -> startActivity(Intent(requireContext(), ApplyListActivity::class.java))
+            path.contains("/hr/apply") || path.contains("/biz") ||
+                path.contains("certificate") || path.contains("referral") ->
+                go(HrApplyActivity::class.java, path)
+            path.contains("/hr/my") -> go(HrApplyListActivity::class.java, null)
+            path.contains("attendance") -> go(AttendanceActivity::class.java, null)
+            path.contains("meeting") -> go(MeetingActivity::class.java, null)
+            path.contains("salary") -> go(SalaryActivity::class.java, null)
+            path.contains("training") -> go(TrainingActivity::class.java, null)
+            path.contains("report") -> toast(getString(R.string.app_planned, app.name))
             else -> toast(getString(R.string.app_planned, app.name))
         }
     }

@@ -99,4 +99,82 @@
     <string name="profile_lang_hint">切换语言会立即生效</string>
     <string name="profile_more">更多</string>
     <string name="demo_account">演示账号 employee01 / emp123</string>
+
+    <!-- 通用申请（请假/加班/调休/外出/出差/用章/采购/报销/借款/发票/报修/账号/设备/证明/内推） -->
+    <string name="hr_apply_title">申请提交</string>
+    <string name="hr_apply_type">申请类型</string>
+    <string name="hr_apply_field_title">申请标题</string>
+    <string name="hr_apply_field_reason">事由 / 说明</string>
+    <string name="hr_apply_submit">提交申请</string>
+    <string name="hr_apply_hint">提交后进入通用审批中心，由部门主管审批</string>
+    <string name="hr_apply_ok">申请已提交</string>
+    <string name="hr_field_start">开始时间</string>
+    <string name="hr_field_end">结束时间</string>
+    <string name="hr_field_place_trip">出差地点</string>
+    <string name="hr_field_seal">印章类型</string>
+    <string name="hr_field_copies">份数</string>
+    <string name="hr_field_goods_buy">用品名称</string>
+    <string name="hr_field_qty">数量</string>
+    <string name="hr_field_amount_expense">报销金额（元）</string>
+    <string name="hr_field_amount_borrow">借款金额（元）</string>
+    <string name="hr_field_invoice">发票抬头 / 销售方</string>
+    <string name="hr_field_system">申请的系统 / 账号</string>
+    <string name="hr_field_device">设备名称</string>
+    <string name="hr_field_cert_type">证明类型</string>
+    <string name="hr_field_candidate">候选人</string>
+    <string name="hr_field_position">应聘岗位</string>
+
+    <string name="my_hr_apply_title">我的申请</string>
+    <string name="my_hr_apply_empty">还没有申请记录</string>
+    <string name="my_hr_apply_reason">事由</string>
+    <string name="my_hr_apply_approver">审批人</string>
+    <string name="my_hr_apply_remark">审批意见</string>
+
+    <string name="att_title">考勤打卡</string>
+    <string name="att_check_in">上班打卡</string>
+    <string name="att_check_out">下班打卡</string>
+    <string name="att_month_records">本月记录</string>
+    <string name="att_empty">本月还没有打卡记录</string>
+    <string name="att_rule">上班 %1$s · 下班 %2$s</string>
+    <string name="att_none">今天还没有打卡</string>
+    <string name="att_in_at">上班 %1$s</string>
+    <string name="att_out_at">下班 %1$s</string>
+    <string name="att_checked_in">上班卡已打</string>
+    <string name="att_checked_out">下班卡已打</string>
+
+    <string name="mt_title">会议室预订</string>
+    <string name="mt_pick_date">选择日期</string>
+    <string name="mt_rooms">会议室</string>
+    <string name="mt_bookings">当天预订</string>
+    <string name="mt_empty">当天还没有预订</string>
+    <string name="mt_book">预订</string>
+    <string name="mt_cancel">取消</string>
+    <string name="mt_cancel_dialog">关闭</string>
+    <string name="mt_field_title">会议主题</string>
+    <string name="mt_field_start">开始时间</string>
+    <string name="mt_field_end">结束时间</string>
+    <string name="mt_ok">提交预订</string>
+    <string name="mt_need_title">请填写会议主题</string>
+    <string name="mt_capacity">可容纳 %1$d 人</string>
+    <string name="mt_room_status">已订 %1$d 场</string>
+    <string name="mt_booked">预订成功</string>
+    <string name="mt_cancelled">已取消</string>
+
+    <string name="salary_title">工资条</string>
+    <string name="salary_net">实发</string>
+    <string name="salary_base">基本</string>
+    <string name="salary_bonus">绩效</string>
+    <string name="salary_deduction">扣款</string>
+    <string name="salary_social">五险一金</string>
+    <string name="salary_empty">暂无工资条</string>
+
+    <string name="training_title">培训学习</string>
+    <string name="training_signup">报名</string>
+    <string name="training_cancel">取消报名</string>
+    <string name="training_done">已结束</string>
+    <string name="training_open">报名中</string>
+    <string name="training_empty">暂无培训课程</string>
+    <string name="training_signup_count">已报名 %1$d / %2$d</string>
+    <string name="training_signed">报名成功</string>
+    <string name="training_cancelled">已取消报名</string>
 </resources>
