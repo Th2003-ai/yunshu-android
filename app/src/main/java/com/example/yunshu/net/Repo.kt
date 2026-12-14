@@ -1,13 +1,20 @@
 package com.example.yunshu.net
 
 import android.content.Context
+import android.net.Uri
 import com.example.yunshu.data.Prefs
 import com.example.yunshu.model.ApplyItem
 import com.example.yunshu.model.ApplyTypeOption
 import com.example.yunshu.model.AttendanceItem
 import com.example.yunshu.model.AttendanceToday
 import com.example.yunshu.model.BookingItem
+import com.example.yunshu.model.CollabDocItem
+import com.example.yunshu.model.CollabMailItem
+import com.example.yunshu.model.CollabReportItem
+import com.example.yunshu.model.CollabTaskItem
+import com.example.yunshu.model.ContactItem
 import com.example.yunshu.model.HrApplyItem
+import com.example.yunshu.model.ScheduleItem
 import com.example.yunshu.model.MeetingRoomItem
 import com.example.yunshu.model.SalaryItem
 import com.example.yunshu.model.TrainingItem
@@ -252,6 +259,117 @@ object Repo {
         Http.delete(context, "/api/hr/training/$id/signup")
     }
 
+    // ===== 协同办公：日程安排 =====
+
+    suspend fun schedules(context: Context, status: Int?): List<ScheduleItem> =
+        withContext(Dispatchers.IO) {
+            val q = if (status == null) "" else "&status=$status"
+            val data = Http.get(context, "/api/collab/schedule?page=1&size=50$q") ?: JSONObject()
+            val records = data.optJSONArray("records") ?: JSONArray()
+            (0 until records.length()).map { ScheduleItem.from(records.getJSONObject(it)) }
+        }
+
+    suspend fun createSchedule(context: Context, body: JSONObject): Long =
+        withContext(Dispatchers.IO) {
+            (Http.post(context, "/api/collab/schedule", body) ?: JSONObject()).optLong("value")
+        }
+
+    suspend fun setScheduleStatus(context: Context, id: Long, status: Int) =
+        withContext(Dispatchers.IO) { Http.put(context, "/api/collab/schedule/$id/status?status=$status", null) }
+
+    // ===== 协同办公：任务协作 =====
+
+    suspend fun collabTasks(context: Context, scope: String, status: Int?): List<CollabTaskItem> =
+        withContext(Dispatchers.IO) {
+            val q = if (status == null) "" else "&status=$status"
+            val data = Http.get(context, "/api/collab/task?scope=$scope&page=1&size=50$q") ?: JSONObject()
+            val records = data.optJSONArray("records") ?: JSONArray()
+            (0 until records.length()).map { CollabTaskItem.from(records.getJSONObject(it)) }
+        }
+
+    suspend fun createTask(context: Context, body: JSONObject): Long =
+        withContext(Dispatchers.IO) {
+            (Http.post(context, "/api/collab/task", body) ?: JSONObject()).optLong("value")
+        }
+
+    suspend fun setTaskStatus(context: Context, id: Long, status: Int) =
+        withContext(Dispatchers.IO) { Http.put(context, "/api/collab/task/$id/status?status=$status", null) }
+
+    // ===== 协同办公：企业邮箱 =====
+
+    suspend fun mails(context: Context, box: String): List<CollabMailItem> =
+        withContext(Dispatchers.IO) {
+            val data = Http.get(context, "/api/collab/mail?box=$box&page=1&size=50") ?: JSONObject()
+            val records = data.optJSONArray("records") ?: JSONArray()
+            (0 until records.length()).map { CollabMailItem.from(records.getJSONObject(it)) }
+        }
+
+    suspend fun mailUnread(context: Context): Int = withContext(Dispatchers.IO) {
+        (Http.get(context, "/api/collab/mail/unread") ?: JSONObject()).optInt("value")
+    }
+
+    suspend fun mailDetail(context: Context, id: Long): CollabMailItem =
+        withContext(Dispatchers.IO) { CollabMailItem.from(Http.get(context, "/api/collab/mail/$id") ?: JSONObject()) }
+
+    suspend fun sendMail(context: Context, body: JSONObject): Long =
+        withContext(Dispatchers.IO) {
+            (Http.post(context, "/api/collab/mail", body) ?: JSONObject()).optLong("value")
+        }
+
+    suspend fun contacts(context: Context): List<ContactItem> = withContext(Dispatchers.IO) {
+        val data = Http.get(context, "/api/collab/mail/contacts") ?: JSONObject()
+        val array = data.optJSONArray("__array") ?: JSONArray()
+        (0 until array.length()).map { ContactItem.from(array.getJSONObject(it)) }
+    }
+
+    // ===== 协同办公：文档空间 =====
+
+    suspend fun docs(context: Context, category: String?): List<CollabDocItem> =
+        withContext(Dispatchers.IO) {
+            val q = if (category.isNullOrEmpty()) "" else "&category=${java.net.URLEncoder.encode(category, "UTF-8")}"
+            val data = Http.get(context, "/api/collab/doc?page=1&size=50$q") ?: JSONObject()
+            val records = data.optJSONArray("records") ?: JSONArray()
+            (0 until records.length()).map { CollabDocItem.from(records.getJSONObject(it)) }
+        }
+
+    suspend fun docCategories(context: Context): List<String> = withContext(Dispatchers.IO) {
+        val data = Http.get(context, "/api/collab/doc/categories") ?: JSONObject()
+        val array = data.optJSONArray("__array") ?: JSONArray()
+        (0 until array.length()).map { array.optString(it) }.filter { it.isNotEmpty() }
+    }
+
+    suspend fun uploadDoc(context: Context, uri: Uri, docName: String, category: String): Long =
+        withContext(Dispatchers.IO) {
+            val resolver = context.contentResolver
+            val bytes = resolver.openInputStream(uri)?.use { it.readBytes() } ?: ByteArray(0)
+            val name = resolver.query(uri, arrayOf(android.provider.OpenableColumns.DISPLAY_NAME), null, null, null)
+                ?.use { c -> if (c.moveToFirst()) c.getString(0) else null } ?: "file.bin"
+            val mime = resolver.getType(uri) ?: "application/octet-stream"
+            val data = Http.upload(
+                context, "/api/collab/doc/upload",
+                mapOf("docName" to docName, "category" to category, "remark" to ""),
+                "file", name, mime, bytes
+            ) ?: JSONObject()
+            data.optLong("value")
+        }
+
+    suspend fun deleteDoc(context: Context, id: Long) =
+        withContext(Dispatchers.IO) { Http.delete(context, "/api/collab/doc/$id") }
+
+    // ===== 协同办公：日报周报 =====
+
+    suspend fun reports(context: Context, scope: String, reportType: Int?): List<CollabReportItem> =
+        withContext(Dispatchers.IO) {
+            val type = reportType?.let { "&reportType=$it" } ?: ""
+            val data = Http.get(context, "/api/collab/report?scope=$scope$type&page=1&size=50") ?: JSONObject()
+            val records = data.optJSONArray("records") ?: JSONArray()
+            (0 until records.length()).map { CollabReportItem.from(records.getJSONObject(it)) }
+        }
+
+    suspend fun createReport(context: Context, body: JSONObject): Long =
+        withContext(Dispatchers.IO) {
+            (Http.post(context, "/api/collab/report", body) ?: JSONObject()).optLong("value")
+        }
     private fun parseMenus(array: JSONArray?): List<MenuNode> {
         if (array == null) return emptyList()
         val list = mutableListOf<MenuNode>()

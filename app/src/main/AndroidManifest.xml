@@ -37,6 +37,11 @@
         <activity android:name=".ui.MeetingActivity" android:exported="false" />
         <activity android:name=".ui.SalaryActivity" android:exported="false" />
         <activity android:name=".ui.TrainingActivity" android:exported="false" />
+        <activity android:name=".ui.ScheduleActivity" android:exported="false" />
+        <activity android:name=".ui.TaskActivity" android:exported="false" />
+        <activity android:name=".ui.MailActivity" android:exported="false" />
+        <activity android:name=".ui.DocActivity" android:exported="false" />
+        <activity android:name=".ui.ReportActivity" android:exported="false" />
 
         <service android:name=".service.TodoPollService" android:exported="false" />
     </application>

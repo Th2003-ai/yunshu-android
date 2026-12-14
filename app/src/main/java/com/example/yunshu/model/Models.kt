@@ -330,3 +330,146 @@ data class TodoItem(
         )
     }
 }
+// ===== 协同办公（C 端新增模块） =====
+
+/** 日程安排：level 1普通 2重要 3紧急，status 0未完成 1已完成 */
+data class ScheduleItem(
+    val id: Long,
+    val title: String,
+    val content: String,
+    val startTime: String,
+    val endTime: String,
+    val place: String,
+    val level: Int,
+    val status: Int
+) {
+    companion object {
+        fun from(json: JSONObject) = ScheduleItem(
+            id = json.optLong("id"),
+            title = json.optString("title"),
+            content = json.optString("content"),
+            startTime = json.optString("startTime").replace("T", " "),
+            endTime = json.optString("endTime").replace("T", " "),
+            place = json.optString("place"),
+            level = json.optInt("level", 1),
+            status = json.optInt("status")
+        )
+    }
+}
+
+/** 任务协作：priority 1低 2中 3高，status 1待处理 2进行中 3已完成 4已取消 */
+data class CollabTaskItem(
+    val id: Long,
+    val title: String,
+    val content: String,
+    val priority: Int,
+    val status: Int,
+    val assignerName: String,
+    val assigneeId: Long,
+    val assigneeName: String,
+    val dueDate: String
+) {
+    companion object {
+        fun from(json: JSONObject) = CollabTaskItem(
+            id = json.optLong("id"),
+            title = json.optString("title"),
+            content = json.optString("content"),
+            priority = json.optInt("priority", 2),
+            status = json.optInt("status", 1),
+            assignerName = json.optString("assignerName"),
+            assigneeId = json.optLong("assigneeId"),
+            assigneeName = json.optString("assigneeName"),
+            dueDate = json.optString("dueDate")
+        )
+    }
+}
+
+/** 内部邮件：readFlag 0未读 1已读 */
+data class CollabMailItem(
+    val id: Long,
+    val senderName: String,
+    val receiverId: Long,
+    val receiverName: String,
+    val subject: String,
+    val content: String,
+    val readFlag: Int,
+    val createTime: String
+) {
+    companion object {
+        fun from(json: JSONObject) = CollabMailItem(
+            id = json.optLong("id"),
+            senderName = json.optString("senderName"),
+            receiverId = json.optLong("receiverId"),
+            receiverName = json.optString("receiverName"),
+            subject = json.optString("subject"),
+            content = json.optString("content"),
+            readFlag = json.optInt("readFlag"),
+            createTime = json.optString("createTime").replace("T", " ")
+        )
+    }
+}
+
+/** 共享文档 */
+data class CollabDocItem(
+    val id: Long,
+    val docName: String,
+    val category: String,
+    val fileName: String,
+    val fileSize: Long,
+    val remark: String,
+    val uploaderName: String,
+    val downloadCount: Int,
+    val createTime: String
+) {
+    companion object {
+        fun from(json: JSONObject) = CollabDocItem(
+            id = json.optLong("id"),
+            docName = json.optString("docName"),
+            category = json.optString("category"),
+            fileName = json.optString("fileName"),
+            fileSize = json.optLong("fileSize"),
+            remark = json.optString("remark"),
+            uploaderName = json.optString("uploaderName"),
+            downloadCount = json.optInt("downloadCount"),
+            createTime = json.optString("createTime").replace("T", " ")
+        )
+    }
+}
+
+/** 日报周报：reportType 1日报 2周报 */
+data class CollabReportItem(
+    val id: Long,
+    val reportType: Int,
+    val reportDate: String,
+    val title: String,
+    val content: String,
+    val nextPlan: String,
+    val userName: String,
+    val deptName: String
+) {
+    companion object {
+        fun from(json: JSONObject) = CollabReportItem(
+            id = json.optLong("id"),
+            reportType = json.optInt("reportType", 1),
+            reportDate = json.optString("reportDate"),
+            title = json.optString("title"),
+            content = json.optString("content"),
+            nextPlan = json.optString("nextPlan"),
+            userName = json.optString("userName"),
+            deptName = json.optString("deptName")
+        )
+    }
+}
+
+/** 通讯录（选收件人/负责人用） */
+data class ContactItem(val id: Long, val nickname: String, val deptName: String) {
+    companion object {
+        fun from(json: JSONObject) = ContactItem(
+            id = json.optLong("id"),
+            nickname = json.optString("nickname"),
+            deptName = json.optString("deptName")
+        )
+    }
+
+    val label: String get() = if (deptName.isEmpty()) nickname else "$nickname · $deptName"
+}

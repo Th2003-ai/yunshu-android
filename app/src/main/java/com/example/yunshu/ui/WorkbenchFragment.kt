@@ -201,6 +201,11 @@ class WorkbenchFragment : Fragment() {
             path == "/apply/create" -> go(ApplySubmitActivity::class.java, null)
             path.startsWith("/apply") -> go(ApplyListActivity::class.java, null)
             path.startsWith("/todo") -> (activity as? MainActivity)?.switchTab(R.id.nav_todo)
+            path.startsWith("/collab/schedule") -> go(ScheduleActivity::class.java, null)
+            path.startsWith("/collab/task") -> go(TaskActivity::class.java, null)
+            path.startsWith("/collab/mail") -> go(MailActivity::class.java, null)
+            path.startsWith("/collab/doc") -> go(DocActivity::class.java, null)
+            path.contains("report") -> go(ReportActivity::class.java, null)
             path.contains("/hr/apply") || path.contains("/biz") ||
                 path.contains("certificate") || path.contains("referral") ->
                 go(HrApplyActivity::class.java, path)
@@ -209,7 +214,6 @@ class WorkbenchFragment : Fragment() {
             path.contains("meeting") -> go(MeetingActivity::class.java, null)
             path.contains("salary") -> go(SalaryActivity::class.java, null)
             path.contains("training") -> go(TrainingActivity::class.java, null)
-            path.contains("report") -> toast(getString(R.string.app_planned, app.name))
             else -> toast(getString(R.string.app_planned, app.name))
         }
     }
