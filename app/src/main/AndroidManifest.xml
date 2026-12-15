@@ -42,6 +42,17 @@
         <activity android:name=".ui.MailActivity" android:exported="false" />
         <activity android:name=".ui.DocActivity" android:exported="false" />
         <activity android:name=".ui.ReportActivity" android:exported="false" />
+        <activity android:name=".ui.ApprovalActivity" android:exported="false" />
+        <activity android:name=".ui.StockGoodsActivity" android:exported="false" />
+        <activity android:name=".ui.OutboundActivity" android:exported="false" />
+        <activity android:name=".ui.StockRecordActivity" android:exported="false" />
+        <activity android:name=".ui.SupplierActivity" android:exported="false" />
+        <activity android:name=".ui.PurchaseActivity" android:exported="false" />
+        <activity android:name=".ui.StockCheckActivity" android:exported="false" />
+        <activity android:name=".ui.AssetActivity" android:exported="false" />
+        <activity android:name=".ui.AssetRecordActivity" android:exported="false" />
+        <activity android:name=".ui.BoardActivity" android:exported="false" />
+        <activity android:name=".ui.AttendanceStatActivity" android:exported="false" />
 
         <service android:name=".service.TodoPollService" android:exported="false" />
     </application>

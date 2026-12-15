@@ -56,8 +56,13 @@ abstract class CollabListActivity : AppCompatActivity() {
         rv.adapter = adapter
 
         val btnNew = findViewById<MaterialButton>(R.id.btnNew)
-        btnNew.setText(newTextRes())
-        btnNew.setOnClickListener { onCreateItem() }
+        val newText = newTextRes()
+        if (newText == 0) {
+            btnNew.visibility = View.GONE
+        } else {
+            btnNew.setText(newText)
+            btnNew.setOnClickListener { onCreateItem() }
+        }
 
         setupChips(findViewById(R.id.chipGroup))
         reload()
@@ -65,7 +70,8 @@ abstract class CollabListActivity : AppCompatActivity() {
 
     protected abstract fun titleRes(): Int
 
-    protected abstract fun newTextRes(): Int
+    /** 返回 0 表示没有「新建」按钮（只读列表页） */
+    protected open fun newTextRes(): Int = 0
 
     protected abstract suspend fun fetch(): List<LineRow>
 
@@ -159,14 +165,22 @@ class FormDialog(private val activity: AppCompatActivity, private val titleRes: 
     private val getters = mutableListOf<() -> String>()
 
     fun text(hintRes: Int, value: String = "", numeric: Boolean = false): FormDialog {
-        val edit = newEdit(hintRes, value)
+        val edit = newEdit(activity.getString(hintRes), value)
+        if (numeric) edit.inputType = InputType.TYPE_CLASS_NUMBER or InputType.TYPE_NUMBER_FLAG_DECIMAL
+        getters.add { edit.text?.toString()?.trim().orEmpty() }
+        return this
+    }
+
+    /** 提示文案不是字符串资源时用（盘点明细的「品名 + 账面数量」是运行时拼的） */
+    fun textRaw(label: String, value: String = "", numeric: Boolean = false): FormDialog {
+        val edit = newEdit(label, value)
         if (numeric) edit.inputType = InputType.TYPE_CLASS_NUMBER or InputType.TYPE_NUMBER_FLAG_DECIMAL
         getters.add { edit.text?.toString()?.trim().orEmpty() }
         return this
     }
 
     fun area(hintRes: Int, value: String = ""): FormDialog {
-        val edit = newEdit(hintRes, value)
+        val edit = newEdit(activity.getString(hintRes), value)
         edit.setSingleLine(false)
         edit.minLines = 3
         edit.gravity = android.view.Gravity.TOP
@@ -176,7 +190,7 @@ class FormDialog(private val activity: AppCompatActivity, private val titleRes: 
 
     /** 只读框：点击后由调用方弹日期/时间/选人对话框，结果写回该框 */
     fun picker(hintRes: Int, value: String = "", onPick: (TextInputEditText) -> Unit): FormDialog {
-        val edit = newEdit(hintRes, value)
+        val edit = newEdit(activity.getString(hintRes), value)
         edit.isFocusable = false
         edit.setOnClickListener { onPick(edit) }
         getters.add { edit.text?.toString()?.trim().orEmpty() }
@@ -192,8 +206,8 @@ class FormDialog(private val activity: AppCompatActivity, private val titleRes: 
             .show()
     }
 
-    private fun newEdit(hintRes: Int, value: String): TextInputEditText {
-        val layout = TextInputLayout(activity).apply { hint = activity.getString(hintRes) }
+    private fun newEdit(label: String, value: String): TextInputEditText {
+        val layout = TextInputLayout(activity).apply { hint = label }
         val edit = TextInputEditText(layout.context).apply { setText(value) }
         layout.addView(edit)
         box.addView(

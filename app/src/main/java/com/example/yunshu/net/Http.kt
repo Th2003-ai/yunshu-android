@@ -26,10 +26,10 @@ object Http {
 
     fun get(context: Context, path: String): JSONObject? = request(context, "GET", path, null)
 
-    fun post(context: Context, path: String, body: JSONObject?): JSONObject? =
+    fun post(context: Context, path: String, body: Any?): JSONObject? =
         request(context, "POST", path, body)
 
-    fun put(context: Context, path: String, body: JSONObject?): JSONObject? =
+    fun put(context: Context, path: String, body: Any?): JSONObject? =
         request(context, "PUT", path, body)
 
     fun delete(context: Context, path: String): JSONObject? = request(context, "DELETE", path, null)
@@ -91,7 +91,7 @@ object Http {
         }
     }
 
-    private fun request(context: Context, method: String, path: String, body: JSONObject?): JSONObject? {
+    private fun request(context: Context, method: String, path: String, body: Any?): JSONObject? {
         val conn = open(context, method, path)
         if (body != null) {
             conn.doOutput = true

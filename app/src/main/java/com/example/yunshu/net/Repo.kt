@@ -25,6 +25,15 @@ import com.example.yunshu.model.NoticeItem
 import com.example.yunshu.model.TodoItem
 import com.example.yunshu.model.TodoSummary
 import com.example.yunshu.model.UserInfo
+import com.example.yunshu.model.ApprovalTaskItem
+import com.example.yunshu.model.AssetItem
+import com.example.yunshu.model.AssetRecordItem
+import com.example.yunshu.model.AttendanceStatItem
+import com.example.yunshu.model.PurchaseItem
+import com.example.yunshu.model.StockCheckRow
+import com.example.yunshu.model.StockGoodsItem
+import com.example.yunshu.model.StockRecordItem
+import com.example.yunshu.model.SupplierItem
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.json.JSONArray
@@ -370,6 +379,203 @@ object Repo {
         withContext(Dispatchers.IO) {
             (Http.post(context, "/api/collab/report", body) ?: JSONObject()).optLong("value")
         }
+    // ---------------- 审批中心（申领单 + 通用申请） ----------------
+
+    suspend fun approvalTasks(context: Context, pending: Boolean, bizType: String?): List<ApprovalTaskItem> =
+        withContext(Dispatchers.IO) {
+            val type = bizType?.let { "&bizType=$it" } ?: ""
+            val action = if (pending) "pending" else "done"
+            val data = Http.get(context, "/api/approval/center/$action?page=1&size=100$type") ?: JSONObject()
+            rows(data).map { ApprovalTaskItem.from(it) }
+        }
+
+    /** APPLY_FORM 返回 {form, items}；HR_APPLY 返回单个申请对象 */
+    suspend fun approvalDetail(context: Context, task: ApprovalTaskItem): JSONObject =
+        withContext(Dispatchers.IO) {
+            val path = if (task.bizType == "HR_APPLY") "/api/hr/apply/${task.id}" else "/api/apply/form/${task.id}"
+            Http.get(context, path) ?: JSONObject()
+        }
+
+    suspend fun approveTask(context: Context, task: ApprovalTaskItem, approved: Boolean, reason: String) =
+        withContext(Dispatchers.IO) {
+            val body = JSONObject().put("approved", approved).put("rejectReason", reason)
+            Http.post(context, "/api/approval/center/${task.bizType}/${task.id}/approve", body)
+            Unit
+        }
+
+    // ---------------- 库存管理 ----------------
+
+    suspend fun stockGoods(context: Context, warnOnly: Boolean = false): List<StockGoodsItem> =
+        withContext(Dispatchers.IO) {
+            val data = Http.get(context, "/api/stock/goods?page=1&size=100&warnOnly=$warnOnly") ?: JSONObject()
+            rows(data).map { StockGoodsItem.from(it) }
+        }
+
+    suspend fun saveGoods(context: Context, id: Long?, body: JSONObject): Long =
+        withContext(Dispatchers.IO) {
+            if (id == null) {
+                (Http.post(context, "/api/stock/goods", body) ?: JSONObject()).optLong("value")
+            } else {
+                Http.put(context, "/api/stock/goods/$id", body)
+                id
+            }
+        }
+
+    suspend fun deleteGoods(context: Context, id: Long) = withContext(Dispatchers.IO) {
+        Http.delete(context, "/api/stock/goods/$id")
+        Unit
+    }
+
+    suspend fun goodsInbound(context: Context, id: Long, quantity: Int, remark: String) =
+        withContext(Dispatchers.IO) {
+            val body = JSONObject().put("quantity", quantity).put("remark", remark)
+            Http.post(context, "/api/stock/goods/$id/inbound", body)
+            Unit
+        }
+
+    suspend fun outboundList(context: Context): List<ApplyItem> = withContext(Dispatchers.IO) {
+        val data = Http.get(context, "/api/stock/outbound?page=1&size=100") ?: JSONObject()
+        rows(data).map { ApplyItem.from(it) }
+    }
+
+    /** {ok, shortages, items:[{goodsId,goodsName,spec,unit,quantity,stock,enough}]} */
+    suspend fun outboundCheck(context: Context, id: Long): JSONObject = withContext(Dispatchers.IO) {
+        Http.get(context, "/api/stock/outbound/$id/check") ?: JSONObject()
+    }
+
+    /** {success, message, shortages?} */
+    suspend fun outbound(context: Context, id: Long): JSONObject = withContext(Dispatchers.IO) {
+        Http.post(context, "/api/stock/outbound/$id", JSONObject()) ?: JSONObject()
+    }
+
+    suspend fun stockRecords(context: Context, recordType: Int?): List<StockRecordItem> =
+        withContext(Dispatchers.IO) {
+            val type = recordType?.let { "&recordType=$it" } ?: ""
+            val data = Http.get(context, "/api/stock/record?page=1&size=100$type") ?: JSONObject()
+            rows(data).map { StockRecordItem.from(it) }
+        }
+
+    suspend fun stockDashboard(context: Context): JSONObject = withContext(Dispatchers.IO) {
+        Http.get(context, "/api/stock/dashboard") ?: JSONObject()
+    }
+
+    suspend fun suppliers(context: Context): List<SupplierItem> = withContext(Dispatchers.IO) {
+        val data = Http.get(context, "/api/stock/supplier?page=1&size=100") ?: JSONObject()
+        rows(data).map { SupplierItem.from(it) }
+    }
+
+    suspend fun saveSupplier(context: Context, id: Long?, body: JSONObject): Long =
+        withContext(Dispatchers.IO) {
+            if (id == null) {
+                (Http.post(context, "/api/stock/supplier", body) ?: JSONObject()).optLong("value")
+            } else {
+                Http.put(context, "/api/stock/supplier/$id", body)
+                id
+            }
+        }
+
+    suspend fun deleteSupplier(context: Context, id: Long) = withContext(Dispatchers.IO) {
+        Http.delete(context, "/api/stock/supplier/$id")
+        Unit
+    }
+
+    suspend fun purchases(context: Context, status: Int?): List<PurchaseItem> =
+        withContext(Dispatchers.IO) {
+            val st = status?.let { "&status=$it" } ?: ""
+            val data = Http.get(context, "/api/stock/purchase?page=1&size=100$st") ?: JSONObject()
+            rows(data).map { PurchaseItem.from(it) }
+        }
+
+    /** 扫描低库存补建建议，返回新建条数 */
+    suspend fun purchaseScan(context: Context): Int = withContext(Dispatchers.IO) {
+        (Http.post(context, "/api/stock/purchase/scan", JSONObject()) ?: JSONObject()).optInt("value")
+    }
+
+    suspend fun purchaseInbound(context: Context, id: Long, quantity: Int, remark: String) =
+        withContext(Dispatchers.IO) {
+            val body = JSONObject().put("quantity", quantity).put("remark", remark)
+            Http.post(context, "/api/stock/purchase/$id/inbound", body)
+            Unit
+        }
+
+    suspend fun purchaseIgnore(context: Context, id: Long) = withContext(Dispatchers.IO) {
+        Http.post(context, "/api/stock/purchase/$id/ignore", JSONObject())
+        Unit
+    }
+
+    suspend fun stockChecks(context: Context, status: Int?): List<StockCheckRow> =
+        withContext(Dispatchers.IO) {
+            val st = status?.let { "&status=$it" } ?: ""
+            val data = Http.get(context, "/api/stock/check?page=1&size=100$st") ?: JSONObject()
+            rows(data).map { StockCheckRow.from(it) }
+        }
+
+    suspend fun createStockCheck(context: Context, category: String, remark: String): Long =
+        withContext(Dispatchers.IO) {
+            val body = JSONObject().put("category", category).put("remark", remark)
+            (Http.post(context, "/api/stock/check", body) ?: JSONObject()).optLong("value")
+        }
+
+    /** {check, items:[{id,goodsName,spec,unit,bookStock,actualStock,diffQuantity,remark}]} */
+    suspend fun stockCheckDetail(context: Context, id: Long): JSONObject = withContext(Dispatchers.IO) {
+        Http.get(context, "/api/stock/check/$id") ?: JSONObject()
+    }
+
+    suspend fun saveCheckItems(context: Context, id: Long, items: JSONArray) = withContext(Dispatchers.IO) {
+        Http.put(context, "/api/stock/check/$id/items", items)
+        Unit
+    }
+
+    /** {diffCount, profitTotal, lossTotal} */
+    suspend fun finishCheck(context: Context, id: Long): JSONObject = withContext(Dispatchers.IO) {
+        Http.post(context, "/api/stock/check/$id/finish", JSONObject()) ?: JSONObject()
+    }
+
+    // ---------------- 固定资产 ----------------
+
+    suspend fun assets(context: Context, status: Int?): List<AssetItem> = withContext(Dispatchers.IO) {
+        val st = status?.let { "&status=$it" } ?: ""
+        val data = Http.get(context, "/api/asset/list?page=1&size=100$st") ?: JSONObject()
+        rows(data).map { AssetItem.from(it) }
+    }
+
+    suspend fun assetAssign(context: Context, id: Long, keeper: String, dept: String, remark: String) =
+        withContext(Dispatchers.IO) {
+            val body = JSONObject().put("keeperName", keeper).put("deptName", dept).put("remark", remark)
+            Http.post(context, "/api/asset/$id/assign", body)
+            Unit
+        }
+
+    suspend fun assetRelease(context: Context, id: Long) = withContext(Dispatchers.IO) {
+        Http.post(context, "/api/asset/$id/release", JSONObject())
+        Unit
+    }
+
+    suspend fun assetRecords(context: Context, recordType: Int?): List<AssetRecordItem> =
+        withContext(Dispatchers.IO) {
+            val type = recordType?.let { "&recordType=$it" } ?: ""
+            val data = Http.get(context, "/api/asset/records?page=1&size=100$type") ?: JSONObject()
+            rows(data).map { AssetRecordItem.from(it) }
+        }
+
+    // ---------------- 数据看板 / 考勤统计 ----------------
+
+    suspend fun boardOverview(context: Context): JSONObject = withContext(Dispatchers.IO) {
+        Http.get(context, "/api/board/overview") ?: JSONObject()
+    }
+
+    suspend fun attendanceStats(context: Context, month: String): List<AttendanceStatItem> =
+        withContext(Dispatchers.IO) {
+            val data = Http.get(context, "/api/hr/attendance/stat?month=$month") ?: JSONObject()
+            rows(data).map { AttendanceStatItem.from(it) }
+        }
+
+    /** 分页信封里的 records，非分页数组被 Http 包成 __array */
+    private fun rows(data: JSONObject): List<JSONObject> {
+        val arr = data.optJSONArray("records") ?: data.optJSONArray("__array") ?: return emptyList()
+        return (0 until arr.length()).mapNotNull { arr.optJSONObject(it) }
+    }
+
     private fun parseMenus(array: JSONArray?): List<MenuNode> {
         if (array == null) return emptyList()
         val list = mutableListOf<MenuNode>()

@@ -1,4 +1,4 @@
-package com.example.yunshu.model
+﻿package com.example.yunshu.model
 
 import org.json.JSONObject
 
@@ -24,14 +24,14 @@ data class UserInfo(
             val arr = json.optJSONArray("roles")
             if (arr != null) {
                 for (i in 0 until arr.length()) {
-                    arr.optJSONObject(i)?.optString("roleName")?.let { if (it.isNotEmpty()) roles.add(it) }
+                    arr.optJSONObject(i)?.str("roleName")?.let { if (it.isNotEmpty()) roles.add(it) }
                 }
             }
             return UserInfo(
                 id = json.optLong("id"),
-                username = json.optString("username"),
-                nickname = json.optString("nickname").ifEmpty { json.optString("username") },
-                deptName = json.optString("deptName"),
+                username = json.str("username"),
+                nickname = json.str("nickname").ifEmpty { json.str("username") },
+                deptName = json.str("deptName"),
                 roleNames = roles
             )
         }
@@ -50,12 +50,12 @@ data class NoticeItem(
     companion object {
         fun from(json: JSONObject) = NoticeItem(
             id = json.optLong("id"),
-            title = json.optString("title"),
-            content = json.optString("content"),
-            categoryName = json.optString("categoryName"),
-            publisherName = json.optString("publisherName"),
+            title = json.str("title"),
+            content = json.str("content"),
+            categoryName = json.str("categoryName"),
+            publisherName = json.str("publisherName"),
             topFlag = json.optInt("topFlag"),
-            createTime = json.optString("createTime").replace("T", " ")
+            createTime = json.str("createTime").replace("T", " ")
         )
     }
 }
@@ -70,20 +70,24 @@ data class ApplyItem(
     val statusName: String,
     val approverName: String,
     val rejectReason: String,
-    val createTime: String
+    val createTime: String,
+    val applicantName: String = "",
+    val deptName: String = ""
 ) {
     companion object {
         fun from(json: JSONObject) = ApplyItem(
             id = json.optLong("id"),
-            applyNo = json.optString("applyNo"),
-            goodsSummary = json.optString("goodsSummary"),
-            applyReason = json.optString("applyReason"),
+            applyNo = json.str("applyNo"),
+            goodsSummary = json.str("goodsSummary"),
+            applyReason = json.str("applyReason"),
             totalQuantity = json.optInt("totalQuantity"),
             status = json.optInt("status"),
-            statusName = json.optString("statusName"),
-            approverName = json.optString("approverName"),
-            rejectReason = json.optString("rejectReason", ""),
-            createTime = json.optString("createTime").replace("T", " ")
+            statusName = json.str("statusName"),
+            approverName = json.str("approverName"),
+            rejectReason = json.str("rejectReason", ""),
+            createTime = json.str("createTime").replace("T", " "),
+            applicantName = json.str("applicantName"),
+            deptName = json.str("deptName")
         )
     }
 }
@@ -99,9 +103,9 @@ data class GoodsItem(
     companion object {
         fun from(json: JSONObject) = GoodsItem(
             id = json.optLong("id"),
-            name = json.optString("goodsName"),
-            spec = json.optString("spec"),
-            unit = json.optString("unit"),
+            name = json.str("goodsName"),
+            spec = json.str("spec"),
+            unit = json.str("unit"),
             stock = json.optInt("stock")
         )
     }
@@ -117,10 +121,10 @@ data class MessageItem(
     companion object {
         fun from(json: JSONObject) = MessageItem(
             id = json.optLong("id"),
-            title = json.optString("title"),
-            content = json.optString("content"),
+            title = json.str("title"),
+            content = json.str("content"),
             readFlag = json.optInt("readFlag"),
-            createTime = json.optString("createTime").replace("T", " ")
+            createTime = json.str("createTime").replace("T", " ")
         )
     }
 }
@@ -129,7 +133,7 @@ data class MessageItem(
 data class ApplyTypeOption(val value: Int, val label: String) {
     companion object {
         fun from(json: JSONObject) =
-            ApplyTypeOption(json.optInt("value"), json.optString("label"))
+            ApplyTypeOption(json.optInt("value"), json.str("label"))
     }
 }
 
@@ -149,15 +153,15 @@ data class HrApplyItem(
     companion object {
         fun from(json: JSONObject) = HrApplyItem(
             id = json.optLong("id"),
-            applyNo = json.optString("applyNo"),
+            applyNo = json.str("applyNo"),
             applyType = json.optInt("applyType"),
-            typeName = json.optString("typeName"),
-            title = json.optString("title"),
-            reason = json.optString("reason"),
-            statusName = json.optString("statusName"),
-            approverName = json.optString("approverName"),
-            approveRemark = json.optString("approveRemark"),
-            createTime = json.optString("createTime").replace("T", " ")
+            typeName = json.str("typeName"),
+            title = json.str("title"),
+            reason = json.str("reason"),
+            statusName = json.str("statusName"),
+            approverName = json.str("approverName"),
+            approveRemark = json.str("approveRemark"),
+            createTime = json.str("createTime").replace("T", " ")
         )
     }
 }
@@ -172,15 +176,15 @@ data class AttendanceItem(
 ) {
     companion object {
         fun from(json: JSONObject) = AttendanceItem(
-            date = json.optString("attendDate"),
-            checkIn = json.optString("checkIn").replace("T", " ").takeLast(8).let {
+            date = json.str("attendDate"),
+            checkIn = json.str("checkIn").replace("T", " ").takeLast(8).let {
                 if (it.length == 8) it.substring(0, 5) else ""
             },
-            checkOut = json.optString("checkOut").replace("T", " ").takeLast(8).let {
+            checkOut = json.str("checkOut").replace("T", " ").takeLast(8).let {
                 if (it.length == 8) it.substring(0, 5) else ""
             },
             status = json.optInt("status"),
-            statusName = json.optString("statusName")
+            statusName = json.str("statusName")
         )
     }
 }
@@ -189,9 +193,9 @@ data class AttendanceItem(
 data class AttendanceToday(val today: String, val workStart: String, val workEnd: String, val record: AttendanceItem?) {
     companion object {
         fun from(json: JSONObject) = AttendanceToday(
-            today = json.optString("today"),
-            workStart = json.optString("workStart"),
-            workEnd = json.optString("workEnd"),
+            today = json.str("today"),
+            workStart = json.str("workStart"),
+            workEnd = json.str("workEnd"),
             record = json.optJSONObject("record")?.let { AttendanceItem.from(it) }
         )
     }
@@ -207,10 +211,10 @@ data class MeetingRoomItem(
     companion object {
         fun from(json: JSONObject) = MeetingRoomItem(
             id = json.optLong("id"),
-            roomName = json.optString("roomName"),
-            location = json.optString("location"),
+            roomName = json.str("roomName"),
+            location = json.str("location"),
             capacity = json.optInt("capacity"),
-            facility = json.optString("facility")
+            facility = json.str("facility")
         )
     }
 }
@@ -232,17 +236,17 @@ data class BookingItem(
         fun from(json: JSONObject) = BookingItem(
             id = json.optLong("id"),
             roomId = json.optLong("roomId"),
-            roomName = json.optString("roomName"),
-            title = json.optString("title"),
-            userName = json.optString("userName"),
-            date = json.optString("bookDate"),
-            startTime = json.optString("startTime"),
-            endTime = json.optString("endTime"),
-            timeRange = json.optString("timeRange").ifEmpty {
-                "${json.optString("startTime")}-${json.optString("endTime")}"
+            roomName = json.str("roomName"),
+            title = json.str("title"),
+            userName = json.str("userName"),
+            date = json.str("bookDate"),
+            startTime = json.str("startTime"),
+            endTime = json.str("endTime"),
+            timeRange = json.str("timeRange").ifEmpty {
+                "${json.str("startTime")}-${json.str("endTime")}"
             },
             status = json.optInt("status", 1),
-            statusName = json.optString("statusName")
+            statusName = json.str("statusName")
         )
     }
 }
@@ -260,13 +264,13 @@ data class SalaryItem(
     companion object {
         fun from(json: JSONObject) = SalaryItem(
             id = json.optLong("id"),
-            month = json.optString("salaryMonth"),
+            month = json.str("salaryMonth"),
             baseSalary = json.optDouble("baseSalary", 0.0),
             bonus = json.optDouble("bonus", 0.0),
             deduction = json.optDouble("deduction", 0.0),
             socialSecurity = json.optDouble("socialSecurity", 0.0),
             netSalary = json.optDouble("netSalary", 0.0),
-            remark = json.optString("remark")
+            remark = json.str("remark")
         )
     }
 }
@@ -285,10 +289,10 @@ data class TrainingItem(
     companion object {
         fun from(json: JSONObject) = TrainingItem(
             id = json.optLong("id"),
-            title = json.optString("title"),
-            lecturer = json.optString("lecturer"),
-            startTime = json.optString("startTime").replace("T", " "),
-            place = json.optString("place"),
+            title = json.str("title"),
+            lecturer = json.str("lecturer"),
+            startTime = json.str("startTime").replace("T", " "),
+            place = json.str("place"),
             capacity = json.optInt("capacity"),
             signupCount = json.optInt("signupCount"),
             status = json.optInt("status"),
@@ -317,16 +321,16 @@ data class TodoItem(
 ) {
     companion object {
         fun from(json: JSONObject) = TodoItem(
-            bizType = json.optString("bizType"),
+            bizType = json.str("bizType"),
             id = json.optLong("id"),
-            applyNo = json.optString("applyNo"),
-            bizName = json.optString("bizName"),
-            title = json.optString("title"),
-            summary = json.optString("summary"),
-            applicantName = json.optString("applicantName"),
-            deptName = json.optString("deptName"),
-            statusName = json.optString("statusName"),
-            createTime = json.optString("createTime").replace("T", " ")
+            applyNo = json.str("applyNo"),
+            bizName = json.str("bizName"),
+            title = json.str("title"),
+            summary = json.str("summary"),
+            applicantName = json.str("applicantName"),
+            deptName = json.str("deptName"),
+            statusName = json.str("statusName"),
+            createTime = json.str("createTime").replace("T", " ")
         )
     }
 }
@@ -346,11 +350,11 @@ data class ScheduleItem(
     companion object {
         fun from(json: JSONObject) = ScheduleItem(
             id = json.optLong("id"),
-            title = json.optString("title"),
-            content = json.optString("content"),
-            startTime = json.optString("startTime").replace("T", " "),
-            endTime = json.optString("endTime").replace("T", " "),
-            place = json.optString("place"),
+            title = json.str("title"),
+            content = json.str("content"),
+            startTime = json.str("startTime").replace("T", " "),
+            endTime = json.str("endTime").replace("T", " "),
+            place = json.str("place"),
             level = json.optInt("level", 1),
             status = json.optInt("status")
         )
@@ -372,14 +376,14 @@ data class CollabTaskItem(
     companion object {
         fun from(json: JSONObject) = CollabTaskItem(
             id = json.optLong("id"),
-            title = json.optString("title"),
-            content = json.optString("content"),
+            title = json.str("title"),
+            content = json.str("content"),
             priority = json.optInt("priority", 2),
             status = json.optInt("status", 1),
-            assignerName = json.optString("assignerName"),
+            assignerName = json.str("assignerName"),
             assigneeId = json.optLong("assigneeId"),
-            assigneeName = json.optString("assigneeName"),
-            dueDate = json.optString("dueDate")
+            assigneeName = json.str("assigneeName"),
+            dueDate = json.str("dueDate")
         )
     }
 }
@@ -398,13 +402,13 @@ data class CollabMailItem(
     companion object {
         fun from(json: JSONObject) = CollabMailItem(
             id = json.optLong("id"),
-            senderName = json.optString("senderName"),
+            senderName = json.str("senderName"),
             receiverId = json.optLong("receiverId"),
-            receiverName = json.optString("receiverName"),
-            subject = json.optString("subject"),
-            content = json.optString("content"),
+            receiverName = json.str("receiverName"),
+            subject = json.str("subject"),
+            content = json.str("content"),
             readFlag = json.optInt("readFlag"),
-            createTime = json.optString("createTime").replace("T", " ")
+            createTime = json.str("createTime").replace("T", " ")
         )
     }
 }
@@ -424,14 +428,14 @@ data class CollabDocItem(
     companion object {
         fun from(json: JSONObject) = CollabDocItem(
             id = json.optLong("id"),
-            docName = json.optString("docName"),
-            category = json.optString("category"),
-            fileName = json.optString("fileName"),
+            docName = json.str("docName"),
+            category = json.str("category"),
+            fileName = json.str("fileName"),
             fileSize = json.optLong("fileSize"),
-            remark = json.optString("remark"),
-            uploaderName = json.optString("uploaderName"),
+            remark = json.str("remark"),
+            uploaderName = json.str("uploaderName"),
             downloadCount = json.optInt("downloadCount"),
-            createTime = json.optString("createTime").replace("T", " ")
+            createTime = json.str("createTime").replace("T", " ")
         )
     }
 }
@@ -451,12 +455,12 @@ data class CollabReportItem(
         fun from(json: JSONObject) = CollabReportItem(
             id = json.optLong("id"),
             reportType = json.optInt("reportType", 1),
-            reportDate = json.optString("reportDate"),
-            title = json.optString("title"),
-            content = json.optString("content"),
-            nextPlan = json.optString("nextPlan"),
-            userName = json.optString("userName"),
-            deptName = json.optString("deptName")
+            reportDate = json.str("reportDate"),
+            title = json.str("title"),
+            content = json.str("content"),
+            nextPlan = json.str("nextPlan"),
+            userName = json.str("userName"),
+            deptName = json.str("deptName")
         )
     }
 }
@@ -466,10 +470,270 @@ data class ContactItem(val id: Long, val nickname: String, val deptName: String)
     companion object {
         fun from(json: JSONObject) = ContactItem(
             id = json.optLong("id"),
-            nickname = json.optString("nickname"),
-            deptName = json.optString("deptName")
+            nickname = json.str("nickname"),
+            deptName = json.str("deptName")
         )
     }
 
     val label: String get() = if (deptName.isEmpty()) nickname else "$nickname · $deptName"
+}
+
+/** 审批中心任务：办公用品申领（APPLY_FORM）与通用申请（HR_APPLY）合并后的列表项 */
+data class ApprovalTaskItem(
+    val bizType: String,
+    val id: Long,
+    val applyNo: String,
+    val bizName: String,
+    val title: String,
+    val summary: String,
+    val applicantName: String,
+    val deptName: String,
+    val status: Int,
+    val statusName: String,
+    val createTime: String
+) {
+    companion object {
+        fun from(json: JSONObject) = ApprovalTaskItem(
+            bizType = json.str("bizType"),
+            id = json.optLong("id"),
+            applyNo = json.str("applyNo"),
+            bizName = json.str("bizName"),
+            title = json.str("title"),
+            summary = json.str("summary"),
+            applicantName = json.str("applicantName"),
+            deptName = json.str("deptName"),
+            status = json.optInt("status"),
+            statusName = json.str("statusName"),
+            createTime = json.str("createTime").replace("T", " ")
+        )
+    }
+}
+
+/** 办公用品（库存管理用，比选品用的 GoodsItem 多分类/预警/状态） */
+data class StockGoodsItem(
+    val id: Long,
+    val goodsName: String,
+    val category: String,
+    val spec: String,
+    val unit: String,
+    val stock: Int,
+    val warnThreshold: Int,
+    val status: Int
+) {
+    companion object {
+        fun from(json: JSONObject) = StockGoodsItem(
+            id = json.optLong("id"),
+            goodsName = json.str("goodsName"),
+            category = json.str("category"),
+            spec = json.str("spec"),
+            unit = json.str("unit"),
+            stock = json.optInt("stock"),
+            warnThreshold = json.optInt("warnThreshold"),
+            status = json.optInt("status", 1)
+        )
+    }
+}
+
+/** 库存流水（recordType：1入库 / 2出库 / 3盘点调整） */
+data class StockRecordItem(
+    val id: Long,
+    val goodsName: String,
+    val spec: String,
+    val unit: String,
+    val recordType: Int,
+    val changeQuantity: Int,
+    val stockAfter: Int,
+    val applyNo: String,
+    val operatorName: String,
+    val remark: String,
+    val createTime: String
+) {
+    companion object {
+        fun from(json: JSONObject) = StockRecordItem(
+            id = json.optLong("id"),
+            goodsName = json.str("goodsName"),
+            spec = json.str("spec"),
+            unit = json.str("unit"),
+            recordType = json.optInt("recordType", 1),
+            changeQuantity = json.optInt("changeQuantity"),
+            stockAfter = json.optInt("stockAfter"),
+            applyNo = json.str("applyNo"),
+            operatorName = json.str("operatorName"),
+            remark = json.str("remark"),
+            createTime = json.str("createTime").replace("T", " ")
+        )
+    }
+}
+
+/** 供应商档案 */
+data class SupplierItem(
+    val id: Long,
+    val supplierNo: String,
+    val supplierName: String,
+    val contactName: String,
+    val phone: String,
+    val category: String,
+    val address: String,
+    val status: Int
+) {
+    companion object {
+        fun from(json: JSONObject) = SupplierItem(
+            id = json.optLong("id"),
+            supplierNo = json.str("supplierNo"),
+            supplierName = json.str("supplierName"),
+            contactName = json.str("contactName"),
+            phone = json.str("phone"),
+            category = json.str("category"),
+            address = json.str("address"),
+            status = json.optInt("status", 1)
+        )
+    }
+}
+
+/** 采购建议（status：0待采购 / 1已入库 / 2已忽略） */
+data class PurchaseItem(
+    val id: Long,
+    val goodsName: String,
+    val category: String,
+    val spec: String,
+    val unit: String,
+    val currentStock: Int,
+    val warnThreshold: Int,
+    val suggestQuantity: Int,
+    val status: Int,
+    val remark: String,
+    val createTime: String
+) {
+    companion object {
+        fun from(json: JSONObject) = PurchaseItem(
+            id = json.optLong("id"),
+            goodsName = json.str("goodsName"),
+            category = json.str("category"),
+            spec = json.str("spec"),
+            unit = json.str("unit"),
+            currentStock = json.optInt("currentStock"),
+            warnThreshold = json.optInt("warnThreshold"),
+            suggestQuantity = json.optInt("suggestQuantity"),
+            status = json.optInt("status"),
+            remark = json.str("remark"),
+            createTime = json.str("createTime").replace("T", " ")
+        )
+    }
+}
+
+/** 库存盘点单（status：0盘点中 / 1已完成） */
+data class StockCheckRow(
+    val id: Long,
+    val checkNo: String,
+    val category: String,
+    val status: Int,
+    val itemCount: Int,
+    val diffCount: Int,
+    val profitTotal: Int,
+    val lossTotal: Int,
+    val operatorName: String,
+    val remark: String,
+    val createTime: String,
+    val finishTime: String
+) {
+    companion object {
+        fun from(json: JSONObject) = StockCheckRow(
+            id = json.optLong("id"),
+            checkNo = json.str("checkNo"),
+            category = json.str("category"),
+            status = json.optInt("status"),
+            itemCount = json.optInt("itemCount"),
+            diffCount = json.optInt("diffCount"),
+            profitTotal = json.optInt("profitTotal"),
+            lossTotal = json.optInt("lossTotal"),
+            operatorName = json.str("operatorName"),
+            remark = json.str("remark"),
+            createTime = json.str("createTime").replace("T", " "),
+            finishTime = json.str("finishTime").replace("T", " ")
+        )
+    }
+}
+
+/** 固定资产（status：1在用 / 2闲置 / 3维修 / 4报废） */
+data class AssetItem(
+    val id: Long,
+    val assetNo: String,
+    val assetName: String,
+    val category: String,
+    val spec: String,
+    val status: Int,
+    val deptName: String,
+    val keeperName: String,
+    val purchaseDate: String,
+    val purchasePrice: Double,
+    val location: String
+) {
+    companion object {
+        fun from(json: JSONObject) = AssetItem(
+            id = json.optLong("id"),
+            assetNo = json.str("assetNo"),
+            assetName = json.str("assetName"),
+            category = json.str("category"),
+            spec = json.str("spec"),
+            status = json.optInt("status", 2),
+            deptName = json.str("deptName"),
+            keeperName = json.str("keeperName"),
+            purchaseDate = json.str("purchaseDate").replace("T", " "),
+            purchasePrice = json.optDouble("purchasePrice", 0.0),
+            location = json.str("location")
+        )
+    }
+}
+
+/** 资产领用/归还记录（recordType：1领用 / 2归还） */
+data class AssetRecordItem(
+    val id: Long,
+    val assetNo: String,
+    val assetName: String,
+    val recordType: Int,
+    val keeperName: String,
+    val deptName: String,
+    val operatorName: String,
+    val remark: String,
+    val createTime: String
+) {
+    companion object {
+        fun from(json: JSONObject) = AssetRecordItem(
+            id = json.optLong("id"),
+            assetNo = json.str("assetNo"),
+            assetName = json.str("assetName"),
+            recordType = json.optInt("recordType", 1),
+            keeperName = json.str("keeperName"),
+            deptName = json.str("deptName"),
+            operatorName = json.str("operatorName"),
+            remark = json.str("remark"),
+            createTime = json.str("createTime").replace("T", " ")
+        )
+    }
+}
+
+/** 考勤统计行（某员工某月汇总） */
+data class AttendanceStatItem(
+    val userName: String,
+    val totalDays: Int,
+    val attendDays: Int,
+    val lateCount: Int,
+    val earlyCount: Int,
+    val missCount: Int
+) {
+    companion object {
+        fun from(json: JSONObject) = AttendanceStatItem(
+            userName = json.str("userName"),
+            totalDays = json.optInt("totalDays"),
+            attendDays = json.optInt("attendDays"),
+            lateCount = json.optInt("lateCount"),
+            earlyCount = json.optInt("earlyCount"),
+            missCount = json.optInt("missCount")
+        )
+    }
+}
+/** 后端 null 经 JSONObject 会变成字符串 "null"，统一收敛为默认值 */
+fun JSONObject.str(key: String, fallback: String = ""): String {
+    val v = optString(key, fallback)
+    return if (v == "null") fallback else v
 }

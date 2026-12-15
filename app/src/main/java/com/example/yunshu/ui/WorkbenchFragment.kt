@@ -197,6 +197,18 @@ class WorkbenchFragment : Fragment() {
             startActivity(i)
         }
         when {
+            path.startsWith("/approval") -> go(ApprovalActivity::class.java, null)
+            path.startsWith("/stock/goods") -> go(StockGoodsActivity::class.java, null)
+            path.startsWith("/stock/outbound") -> go(OutboundActivity::class.java, null)
+            path.startsWith("/stock/record") -> go(StockRecordActivity::class.java, null)
+            path.startsWith("/stock/supplier") -> go(SupplierActivity::class.java, null)
+            path.startsWith("/stock/purchase") -> go(PurchaseActivity::class.java, null)
+            path.startsWith("/stock/check") -> go(StockCheckActivity::class.java, null)
+            path.startsWith("/stock/dashboard") -> go(BoardActivity::class.java, "stock")
+            path.startsWith("/asset/list") || path.startsWith("/asset/ledger") -> go(AssetActivity::class.java, null)
+            path.startsWith("/asset/record") -> go(AssetRecordActivity::class.java, null)
+            path.startsWith("/board") -> go(BoardActivity::class.java, null)
+            path.startsWith("/hr/attendance/stat") -> go(AttendanceStatActivity::class.java, null)
             path.startsWith("/notice") -> go(NoticeListActivity::class.java, null)
             path == "/apply/create" -> go(ApplySubmitActivity::class.java, null)
             path.startsWith("/apply") -> go(ApplyListActivity::class.java, null)
