@@ -372,4 +372,27 @@
     <string name="page_desc_mail">内部邮件收发</string>
     <string name="page_desc_doc">共享文档与下载次数</string>
     <string name="page_desc_report">日报周报提交与查看</string>
+
+    <string name="apply_group_attendance">考勤与外出</string>
+    <string name="apply_group_misc">事务办理</string>
+    <string name="hr_cert_name">证明开具</string>
+    <string name="hr_cert_desc">开具在职、收入、离职证明</string>
+    <string name="hr_referral_name">内推招聘</string>
+    <string name="hr_referral_desc">推荐候选人，交 HR 初筛</string>
+    <string name="hr_field_expense_date">费用发生日期</string>
+    <string name="hr_field_expense_kind">费用类型</string>
+    <string name="hr_field_invoice_count">发票张数</string>
+    <string name="hr_field_invoice_no">发票号码</string>
+    <string name="hr_field_urgent">紧急程度</string>
+    <string name="hr_field_fault_type">故障类型</string>
+    <string name="hr_field_account_kind">账号类型</string>
+    <string name="hr_field_permission">申请权限</string>
+    <string name="hr_field_contact">联系方式</string>
+    <string name="hr_field_relation">与候选人关系</string>
+    <string name="hr_field_borrow_return">预计归还日期</string>
+    <string name="hr_field_invoice_date">开票日期</string>
+    <string name="hr_field_device_no">设备编号</string>
+    <string name="hr_field_mail_to">收件地址</string>
+
+    <string name="apply_pick_type">先选一个申请类型，再填后面的内容</string>
 </resources>

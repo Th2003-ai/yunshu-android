@@ -361,4 +361,27 @@
     <string name="page_desc_mail">Internal mail</string>
     <string name="page_desc_doc">Shared documents and downloads</string>
     <string name="page_desc_report">Daily and weekly reports</string>
+
+    <string name="apply_group_attendance">Attendance &amp; trips</string>
+    <string name="apply_group_misc">Other requests</string>
+    <string name="hr_cert_name">Certificates</string>
+    <string name="hr_cert_desc">Employment, income and resignation letters</string>
+    <string name="hr_referral_name">Referral</string>
+    <string name="hr_referral_desc">Recommend a candidate for HR screening</string>
+    <string name="hr_field_expense_date">Expense date</string>
+    <string name="hr_field_expense_kind">Expense category</string>
+    <string name="hr_field_invoice_count">Invoice count</string>
+    <string name="hr_field_invoice_no">Invoice number</string>
+    <string name="hr_field_urgent">Urgency</string>
+    <string name="hr_field_fault_type">Fault type</string>
+    <string name="hr_field_account_kind">Account type</string>
+    <string name="hr_field_permission">Requested access</string>
+    <string name="hr_field_contact">Contact</string>
+    <string name="hr_field_relation">Relation to candidate</string>
+    <string name="hr_field_borrow_return">Expected return date</string>
+    <string name="hr_field_invoice_date">Invoice date</string>
+    <string name="hr_field_device_no">Device number</string>
+    <string name="hr_field_mail_to">Mailing address</string>
+
+    <string name="apply_pick_type">Pick an application type, then fill in the details</string>
 </resources>

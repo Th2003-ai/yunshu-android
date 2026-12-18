@@ -361,4 +361,27 @@
     <string name="page_desc_mail">Messagerie interne</string>
     <string name="page_desc_doc">Documents partagés et téléchargements</string>
     <string name="page_desc_report">Rapports quotidiens et hebdomadaires</string>
+
+    <string name="apply_group_attendance">Présence et déplacements</string>
+    <string name="apply_group_misc">Autres demandes</string>
+    <string name="hr_cert_name">Attestations</string>
+    <string name="hr_cert_desc">Attestations d’emploi, de revenu et de départ</string>
+    <string name="hr_referral_name">Cooptation</string>
+    <string name="hr_referral_desc">Recommander un candidat au tri RH</string>
+    <string name="hr_field_expense_date">Date de la dépense</string>
+    <string name="hr_field_expense_kind">Type de dépense</string>
+    <string name="hr_field_invoice_count">Nombre de factures</string>
+    <string name="hr_field_invoice_no">Numéro de facture</string>
+    <string name="hr_field_urgent">Urgence</string>
+    <string name="hr_field_fault_type">Type de panne</string>
+    <string name="hr_field_account_kind">Type de compte</string>
+    <string name="hr_field_permission">Accès demandé</string>
+    <string name="hr_field_contact">Contact</string>
+    <string name="hr_field_relation">Lien avec le candidat</string>
+    <string name="hr_field_borrow_return">Date de retour prévue</string>
+    <string name="hr_field_invoice_date">Date de facture</string>
+    <string name="hr_field_device_no">Numéro de matériel</string>
+    <string name="hr_field_mail_to">Adresse d’envoi</string>
+
+    <string name="apply_pick_type">Choisissez un type de demande, puis remplissez les détails</string>
 </resources>
