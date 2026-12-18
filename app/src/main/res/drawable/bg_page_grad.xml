@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 页面底色：极淡的冷色渐变，避免整屏纯白的视觉疲劳 -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <gradient
+        android:angle="270"
+        android:startColor="#F8FAFF"
+        android:endColor="#EDF1FA" />
+</shape>

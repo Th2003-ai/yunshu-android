@@ -13,6 +13,13 @@
         android:orientation="horizontal"
         android:paddingHorizontal="2dp">
 
+        <View
+            android:id="@+id/barGroup"
+            android:layout_width="3dp"
+            android:layout_height="15dp"
+            android:layout_marginEnd="7dp"
+            android:background="@drawable/bg_bar" />
+
         <TextView
             android:id="@+id/tvGroup"
             android:layout_width="0dp"
@@ -29,6 +36,8 @@
             android:id="@+id/tvCount"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:paddingHorizontal="8dp"
+            android:paddingVertical="2dp"
             android:text="0"
             android:textColor="@color/text_sub"
             android:textSize="11.5sp" />
@@ -38,8 +47,8 @@
         android:id="@+id/grid"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-                android:background="@drawable/bg_card"
-        android:elevation="1.5dp"
+        android:background="@drawable/bg_card"
         android:columnCount="4"
+        android:elevation="1.5dp"
         android:paddingVertical="4dp" />
 </LinearLayout>

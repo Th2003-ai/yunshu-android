@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Yunshu Workbench</string>
 
@@ -330,4 +330,35 @@
     <string name="stat_early">Early</string>
     <string name="stat_miss">Missing</string>
     <string name="stock_field_supplier_no">Supplier no.</string>
+    <string name="biz_center_title">Requests</string>
+    <string name="biz_center_sub">Frequent requests in one place — tap one to fill in</string>
+    <string name="biz_expense">Expense claim</string>
+    <string name="biz_expense_desc">Transport, travel and office costs</string>
+    <string name="biz_borrow">Loan request</string>
+    <string name="biz_borrow_desc">Travel float or project advance</string>
+    <string name="biz_invoice">Invoice filing</string>
+    <string name="biz_invoice_desc">Register invoices issued or received</string>
+    <string name="biz_repair">IT repair</string>
+    <string name="biz_repair_desc">PC, network or software faults</string>
+    <string name="biz_account">Account request</string>
+    <string name="biz_account_desc">Create or reset system accounts</string>
+    <string name="biz_device">Device request</string>
+    <string name="biz_device_desc">Apply for laptop, monitor and more</string>
+    <string name="page_count">%1$d items</string>
+    <string name="page_desc_approval">Items awaiting your approval</string>
+    <string name="page_desc_stock_goods">Stock levels and low-stock alerts</string>
+    <string name="page_desc_stock_outbound">Approved requests to be issued</string>
+    <string name="page_desc_stock_record">Stock in / out history</string>
+    <string name="page_desc_stock_supplier">Suppliers and contacts</string>
+    <string name="page_desc_stock_purchase">Restock suggestions below safety stock</string>
+    <string name="page_desc_stock_check">Stocktake sheets and differences</string>
+    <string name="page_desc_asset">Fixed asset ledger and status</string>
+    <string name="page_desc_asset_record">Asset checkout and return records</string>
+    <string name="page_desc_board">Key business metrics</string>
+    <string name="page_desc_stat">Monthly attendance and exceptions</string>
+    <string name="page_desc_schedule">Team calendar and meeting rooms</string>
+    <string name="page_desc_task">Task assignment and progress</string>
+    <string name="page_desc_mail">Internal mail</string>
+    <string name="page_desc_doc">Shared documents and downloads</string>
+    <string name="page_desc_report">Daily and weekly reports</string>
 </resources>

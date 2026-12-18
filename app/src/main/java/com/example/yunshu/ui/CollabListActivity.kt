@@ -7,12 +7,14 @@ import android.os.Bundle
 import android.text.InputType
 import android.view.View
 import android.widget.EditText
+import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.ContextCompat
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
@@ -38,6 +40,7 @@ abstract class CollabListActivity : AppCompatActivity() {
 
     protected lateinit var adapter: LineAdapter
     private lateinit var tvEmpty: TextView
+    private lateinit var tvPageCount: TextView
     private var loading = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -48,7 +51,9 @@ abstract class CollabListActivity : AppCompatActivity() {
         setSupportActionBar(toolbar)
         setTitle(titleRes())
         toolbar.setNavigationOnClickListener { finish() }
+        applyPageStyle(toolbar)
 
+        tvPageCount = findViewById(R.id.tvPageCount)
         tvEmpty = findViewById(R.id.tvEmpty)
         adapter = LineAdapter()
         val rv = findViewById<RecyclerView>(R.id.rv)
@@ -79,6 +84,57 @@ abstract class CollabListActivity : AppCompatActivity() {
 
     protected open fun onCreateItem() {}
 
+    /** 页面身份：主色 + 图标 + 一句说明。各页靠这三样区分，不再是同一张白底列表 */
+    private data class PageStyle(val colorRes: Int, val iconRes: Int, val descRes: Int)
+
+    private fun pageStyle(): PageStyle = when (titleRes()) {
+        R.string.appr_title ->
+            PageStyle(R.color.accent_violet, R.drawable.ic_app_task, R.string.page_desc_approval)
+        R.string.stock_goods_title ->
+            PageStyle(R.color.accent_blue, R.drawable.ic_app_grid, R.string.page_desc_stock_goods)
+        R.string.stock_outbound_title ->
+            PageStyle(R.color.accent_orange, R.drawable.ic_app_list, R.string.page_desc_stock_outbound)
+        R.string.stock_record_title ->
+            PageStyle(R.color.accent_teal, R.drawable.ic_app_list, R.string.page_desc_stock_record)
+        R.string.stock_supplier_title ->
+            PageStyle(R.color.accent_green, R.drawable.ic_app_person, R.string.page_desc_stock_supplier)
+        R.string.stock_purchase_title ->
+            PageStyle(R.color.accent_cyan, R.drawable.ic_app_grid, R.string.page_desc_stock_purchase)
+        R.string.stock_check_title ->
+            PageStyle(R.color.accent_pink, R.drawable.ic_app_task, R.string.page_desc_stock_check)
+        R.string.asset_title ->
+            PageStyle(R.color.accent_blue, R.drawable.ic_app_grid, R.string.page_desc_asset)
+        R.string.asset_record_title ->
+            PageStyle(R.color.accent_teal, R.drawable.ic_app_list, R.string.page_desc_asset_record)
+        R.string.board_title ->
+            PageStyle(R.color.accent_violet, R.drawable.ic_app_calendar, R.string.page_desc_board)
+        R.string.stat_title ->
+            PageStyle(R.color.accent_orange, R.drawable.ic_app_clock, R.string.page_desc_stat)
+        R.string.collab_schedule_title ->
+            PageStyle(R.color.accent_blue, R.drawable.ic_app_calendar, R.string.page_desc_schedule)
+        R.string.collab_task_title ->
+            PageStyle(R.color.accent_teal, R.drawable.ic_app_task, R.string.page_desc_task)
+        R.string.collab_mail_title ->
+            PageStyle(R.color.accent_violet, R.drawable.ic_app_mail, R.string.page_desc_mail)
+        R.string.collab_doc_title ->
+            PageStyle(R.color.accent_green, R.drawable.ic_app_list, R.string.page_desc_doc)
+        R.string.collab_report_title ->
+            PageStyle(R.color.accent_orange, R.drawable.ic_app_edit, R.string.page_desc_report)
+        else -> PageStyle(R.color.brand, R.drawable.ic_app_default, 0)
+    }
+
+    private fun applyPageStyle(toolbar: MaterialToolbar) {
+        val style = pageStyle()
+        val accent = ContextCompat.getColor(this, style.colorRes)
+        findViewById<View>(R.id.pageHeader).setBackgroundColor(accent)
+        toolbar.setNavigationIcon(R.drawable.ic_back)
+        toolbar.navigationIcon?.setTint(ContextCompat.getColor(this, R.color.white))
+        findViewById<ImageView>(R.id.ivPageTag).setImageResource(style.iconRes)
+        val desc = findViewById<TextView>(R.id.tvPageDesc)
+        if (style.descRes != 0) desc.setText(style.descRes) else desc.visibility = View.GONE
+        window.statusBarColor = accent
+    }
+
     /** labelRes 传 0 时先加空胶囊，调用方随后填 .text（文档分类是运行时才知道的） */
     protected fun addChip(
         group: ChipGroup,
@@ -105,10 +161,12 @@ abstract class CollabListActivity : AppCompatActivity() {
             try {
                 val list = fetch()
                 adapter.submit(list)
+                tvPageCount.text = getString(R.string.page_count, list.size)
                 tvEmpty.text = getString(R.string.common_empty)
                 tvEmpty.visibility = if (list.isEmpty()) View.VISIBLE else View.GONE
             } catch (e: Exception) {
                 adapter.submit(emptyList())
+                tvPageCount.text = ""
                 tvEmpty.text = e.message ?: getString(R.string.common_network_error)
                 tvEmpty.visibility = View.VISIBLE
             } finally {

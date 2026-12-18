@@ -2,7 +2,7 @@
 <androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/page_bg"
+    android:background="@drawable/bg_page_grad"
     android:fillViewport="true">
 
     <LinearLayout
@@ -79,6 +79,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
             android:background="@drawable/bg_card"
+            android:backgroundTint="@color/brand_soft"
             android:orientation="horizontal"
             android:padding="14dp">
 
@@ -86,6 +87,7 @@
                 android:layout_width="36dp"
                 android:layout_height="36dp"
                 android:background="@drawable/bg_chip"
+                android:backgroundTint="@color/white"
                 android:gravity="center"
                 android:text="告"
                 android:textColor="@color/brand"
@@ -127,20 +129,6 @@
         </LinearLayout>
 
 
-        <!-- 常用应用快捷条 -->
-        <HorizontalScrollView
-            android:id="@+id/quickScroll"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:scrollbars="none">
-
-            <LinearLayout
-                android:id="@+id/quickBar"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal" />
-        </HorizontalScrollView>
         <!-- 应用分组容器：运行时按后端菜单动态填充 -->
         <LinearLayout
             android:id="@+id/groupsContainer"

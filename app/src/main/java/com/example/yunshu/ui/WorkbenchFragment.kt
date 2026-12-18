@@ -105,6 +105,7 @@ class WorkbenchFragment : Fragment() {
         container.removeAllViews()
         val loose = mutableListOf<MenuNode>()
         var count = 0
+        var groupIndex = 0
 
         menus.forEach { node ->
             val apps = if (node.children.isNotEmpty()) node.children else {
@@ -113,44 +114,47 @@ class WorkbenchFragment : Fragment() {
                 emptyList()
             }
             if (apps.isNotEmpty()) {
-                container.addView(buildGroup(node.name, apps))
+                container.addView(buildGroup(node.name, apps, groupAccent(groupIndex++)))
                 count += apps.size
             }
         }
         if (loose.isNotEmpty()) {
-            container.addView(buildGroup(getString(R.string.group_quick), loose))
+            container.addView(buildGroup(getString(R.string.group_quick), loose, groupAccent(groupIndex)))
             count += loose.size
         }
         binding.tvEmpty.visibility = if (count == 0) View.VISIBLE else View.GONE
     }
 
-    /** 顶部常用应用快捷条：取菜单里前 6 个应用 */
-    private fun colorFor(app: MenuNode): Int {
+    /** 分组主色：一组一个颜色，组标题竖条、计数和图标同色，整体配色成体系 */
+    private fun groupAccent(index: Int): Int {
         val palette = intArrayOf(
             R.color.accent_blue, R.color.accent_violet, R.color.accent_teal,
             R.color.accent_orange, R.color.accent_pink, R.color.accent_green,
-            R.color.accent_cyan, R.color.danger
+            R.color.accent_cyan, R.color.brand
         )
-        val idx = (app.name.hashCode() and 0x7FFFFFFF) % palette.size
-        return ContextCompat.getColor(requireContext(), palette[idx])
+        return ContextCompat.getColor(requireContext(), palette[index % palette.size])
     }
 
-    private fun buildGroup(title: String, apps: List<MenuNode>): View {
+    private fun buildGroup(title: String, apps: List<MenuNode>, accent: Int): View {
         val item = layoutInflater.inflate(R.layout.item_group, binding.groupsContainer, false)
         item.findViewById<TextView>(R.id.tvGroup).text = title
-        item.findViewById<TextView>(R.id.tvCount).text = "${apps.size} 个"
+        item.findViewById<TextView>(R.id.tvCount).apply {
+            text = "${apps.size} 个"
+            setTextColor(accent)
+        }
+        item.findViewById<View>(R.id.barGroup).backgroundTintList =
+            android.content.res.ColorStateList.valueOf(accent)
         val grid = item.findViewById<GridLayout>(R.id.grid)
         // 应用少于 4 个时按实际数量分列，撑满卡片宽度，避免右侧留白
         grid.columnCount = if (apps.size >= 4) 4 else maxOf(2, apps.size)
         apps.forEach { app ->
             val cell = layoutInflater.inflate(R.layout.item_app, grid, false)
-            val color = colorFor(app)
             val ivIcon = cell.findViewById<ImageView>(R.id.ivIcon)
             ivIcon.setImageResource(iconOf(app))
-            // 实色底 + 白色图标，比浅底彩图更醒目
+            // 实色底 + 白色图标，同组同色，比花花绿绿更整齐
             ivIcon.imageTintList =
                 android.content.res.ColorStateList.valueOf(ContextCompat.getColor(requireContext(), R.color.white))
-            ivIcon.backgroundTintList = android.content.res.ColorStateList.valueOf(color)
+            ivIcon.backgroundTintList = android.content.res.ColorStateList.valueOf(accent)
             cell.findViewById<TextView>(R.id.tvName).text = app.name
             cell.setOnClickListener { open(app) }
             grid.addView(cell)
@@ -197,6 +201,7 @@ class WorkbenchFragment : Fragment() {
             startActivity(i)
         }
         when {
+            path == "/biz" || path.startsWith("/biz/") -> go(BizCenterActivity::class.java, null)
             path.startsWith("/approval") -> go(ApprovalActivity::class.java, null)
             path.startsWith("/stock/goods") -> go(StockGoodsActivity::class.java, null)
             path.startsWith("/stock/outbound") -> go(OutboundActivity::class.java, null)

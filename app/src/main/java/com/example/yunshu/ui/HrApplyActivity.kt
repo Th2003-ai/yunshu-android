@@ -49,6 +49,16 @@ class HrApplyActivity : AppCompatActivity() {
         "certificate" to 14, "referral" to 15
     )
 
+    /** 从业务办理中心进来时，页面直接以该类型的名字和用途命名 */
+    private val typeName = mapOf(
+        8 to R.string.biz_expense, 9 to R.string.biz_borrow, 10 to R.string.biz_invoice,
+        11 to R.string.biz_repair, 12 to R.string.biz_account, 13 to R.string.biz_device
+    )
+    private val typeDesc = mapOf(
+        8 to R.string.biz_expense_desc, 9 to R.string.biz_borrow_desc, 10 to R.string.biz_invoice_desc,
+        11 to R.string.biz_repair_desc, 12 to R.string.biz_account_desc, 13 to R.string.biz_device_desc
+    )
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_hr_apply)
@@ -65,6 +75,16 @@ class HrApplyActivity : AppCompatActivity() {
         val rawPath = intent.getStringExtra("path").orEmpty()
         val preset = pathType[rawPath.substringAfterLast('/')]
             ?: intent.getIntExtra("type", 0)
+
+        // 已预置类型：隐藏 15 个类型胶囊，标题直接写这个业务的名字，六页不再长得一样
+        if (preset > 0) {
+            findViewById<android.view.View>(R.id.cardType).visibility = android.view.View.GONE
+            typeName[preset]?.let {
+                supportActionBar?.title = getString(it)
+                toolbar.title = getString(it)
+            }
+            typeDesc[preset]?.let { toolbar.subtitle = getString(it) }
+        }
 
         findViewById<MaterialButton>(R.id.btnSubmit).setOnClickListener { submit() }
         loadTypes(preset)
@@ -90,6 +110,7 @@ class HrApplyActivity : AppCompatActivity() {
                 isChecked = option.value == (if (preset > 0) preset else 1)
                 setOnClickListener {
                     applyType = option.value
+                    supportActionBar?.title = option.label
                     buildFields(option.value)
                 }
             }

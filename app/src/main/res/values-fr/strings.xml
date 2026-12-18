@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Yunshu Espace</string>
 
@@ -330,4 +330,35 @@
     <string name="stat_early">Départ tôt</string>
     <string name="stat_miss">Manquant</string>
     <string name="stock_field_supplier_no">N° fournisseur</string>
+    <string name="biz_center_title">Demandes</string>
+    <string name="biz_center_sub">Toutes les demandes courantes au même endroit</string>
+    <string name="biz_expense">Note de frais</string>
+    <string name="biz_expense_desc">Transport, déplacement, fournitures</string>
+    <string name="biz_borrow">Demande d\'avance</string>
+    <string name="biz_borrow_desc">Avance de mission ou de projet</string>
+    <string name="biz_invoice">Enregistrement de facture</string>
+    <string name="biz_invoice_desc">Factures émises ou reçues</string>
+    <string name="biz_repair">Dépannage informatique</string>
+    <string name="biz_repair_desc">Panne PC, réseau ou logiciel</string>
+    <string name="biz_account">Demande de compte</string>
+    <string name="biz_account_desc">Créer ou réinitialiser un compte</string>
+    <string name="biz_device">Demande de matériel</string>
+    <string name="biz_device_desc">Ordinateur, écran, accessoires</string>
+    <string name="page_count">%1$d éléments</string>
+    <string name="page_desc_approval">Demandes en attente de votre validation</string>
+    <string name="page_desc_stock_goods">Stocks et seuils d\'alerte</string>
+    <string name="page_desc_stock_outbound">Demandes validées à livrer</string>
+    <string name="page_desc_stock_record">Historique des entrées et sorties</string>
+    <string name="page_desc_stock_supplier">Fournisseurs et contacts</string>
+    <string name="page_desc_stock_purchase">Réapprovisionnement suggéré</string>
+    <string name="page_desc_stock_check">Inventaires et écarts</string>
+    <string name="page_desc_asset">Registre des immobilisations</string>
+    <string name="page_desc_asset_record">Attributions et retours</string>
+    <string name="page_desc_board">Indicateurs clés</string>
+    <string name="page_desc_stat">Présence mensuelle et anomalies</string>
+    <string name="page_desc_schedule">Agenda d\'équipe et salles</string>
+    <string name="page_desc_task">Affectation et suivi des tâches</string>
+    <string name="page_desc_mail">Messagerie interne</string>
+    <string name="page_desc_doc">Documents partagés et téléchargements</string>
+    <string name="page_desc_report">Rapports quotidiens et hebdomadaires</string>
 </resources>

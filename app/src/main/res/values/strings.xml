@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">云枢工作台</string>
 
@@ -339,4 +339,37 @@
     <string name="stat_early">早退</string>
     <string name="stat_miss">缺卡</string>
     <string name="stock_field_supplier_no">供应商编号</string>
+    <!-- 业务办理中心 -->
+    <string name="biz_center_title">业务办理</string>
+    <string name="biz_center_sub">常用申请集中办理，点一项直接填写提交</string>
+    <string name="biz_expense">费用报销</string>
+    <string name="biz_expense_desc">交通、差旅、办公费用报销</string>
+    <string name="biz_borrow">借款申请</string>
+    <string name="biz_borrow_desc">出差备用金、项目借款</string>
+    <string name="biz_invoice">发票登记</string>
+    <string name="biz_invoice_desc">登记待开票与已收发票</string>
+    <string name="biz_repair">IT 报修</string>
+    <string name="biz_repair_desc">电脑、网络、软件故障报修</string>
+    <string name="biz_account">账号申请</string>
+    <string name="biz_account_desc">开通或重置业务系统账号</string>
+    <string name="biz_device">设备申请</string>
+    <string name="biz_device_desc">申领电脑、显示器等设备</string>
+    <!-- 各列表页一句说明 -->
+    <string name="page_count">共 %1$d 条</string>
+    <string name="page_desc_approval">待我审批与已处理的单据</string>
+    <string name="page_desc_stock_goods">库存数量与安全库存预警</string>
+    <string name="page_desc_stock_outbound">审批通过、待发货的申领单</string>
+    <string name="page_desc_stock_record">入库、出库流水明细</string>
+    <string name="page_desc_stock_supplier">合作供应商与联系方式</string>
+    <string name="page_desc_stock_purchase">低于安全库存的补货建议</string>
+    <string name="page_desc_stock_check">盘点单与账实差异</string>
+    <string name="page_desc_asset">固定资产台账与状态</string>
+    <string name="page_desc_asset_record">资产领用与归还记录</string>
+    <string name="page_desc_board">关键经营数据看板</string>
+    <string name="page_desc_stat">按月的出勤与异常统计</string>
+    <string name="page_desc_schedule">团队日程与会议室安排</string>
+    <string name="page_desc_task">任务分派与进度跟踪</string>
+    <string name="page_desc_mail">内部邮件收发</string>
+    <string name="page_desc_doc">共享文档与下载次数</string>
+    <string name="page_desc_report">日报周报提交与查看</string>
 </resources>
