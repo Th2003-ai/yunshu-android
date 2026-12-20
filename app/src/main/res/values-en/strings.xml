@@ -384,4 +384,8 @@
     <string name="hr_field_mail_to">Mailing address</string>
 
     <string name="apply_pick_type">Pick an application type, then fill in the details</string>
+
+    <string name="apply_sec_basic">Basic info</string>
+    <string name="apply_sec_fields">Details</string>
+    <string name="apply_sec_note">Notes</string>
 </resources>

@@ -384,4 +384,8 @@
     <string name="hr_field_mail_to">Adresse d’envoi</string>
 
     <string name="apply_pick_type">Choisissez un type de demande, puis remplissez les détails</string>
+
+    <string name="apply_sec_basic">Informations</string>
+    <string name="apply_sec_fields">Détails</string>
+    <string name="apply_sec_note">Remarques</string>
 </resources>

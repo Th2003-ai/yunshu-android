@@ -395,4 +395,8 @@
     <string name="hr_field_mail_to">收件地址</string>
 
     <string name="apply_pick_type">先选一个申请类型，再填后面的内容</string>
+
+    <string name="apply_sec_basic">基本信息</string>
+    <string name="apply_sec_fields">办理内容</string>
+    <string name="apply_sec_note">补充说明</string>
 </resources>

@@ -94,6 +94,8 @@ class HrApplyActivity : AppCompatActivity() {
         toolbar = findViewById(R.id.toolbar)
         setSupportActionBar(toolbar)
         toolbar.setNavigationOnClickListener { finish() }
+        // 页头已有大标题，标题栏不再重复显示应用名
+        supportActionBar?.setDisplayShowTitleEnabled(false)
         header = findViewById(R.id.applyHeader)
         tvName = findViewById(R.id.tvHeadName)
         tvDesc = findViewById(R.id.tvHeadDesc)
@@ -261,16 +263,20 @@ class HrApplyActivity : AppCompatActivity() {
                 extras += Extra(R.string.hr_field_relation, addTextField(R.string.hr_field_relation))
             }
         }
+        findViewById<View>(R.id.cardFields).visibility =
+            if (fieldBox.childCount > 0) View.VISIBLE else View.GONE
     }
 
     private fun addTextField(hintRes: Int): TextInputEditText {
-        val box = fieldBox(TextInputLayout.BOX_BACKGROUND_OUTLINE)
+        val box = layoutInflater.inflate(R.layout.item_field, fieldBox, false) as TextInputLayout
         box.setHint(hintRes)
-        val et = TextInputEditText(this).apply {
-            layoutParams = LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)
-            setSingleLine()
+        // 第一个字段贴近小节标题
+        if (fieldBox.childCount == 0) {
+            (box.layoutParams as LinearLayout.LayoutParams).topMargin = (6 * resources.displayMetrics.density).toInt()
         }
-        box.addView(et)
+        val et = box.editText as TextInputEditText
+        et.setSingleLine()
+        fieldBox.addView(box)
         return et
     }
 
@@ -295,14 +301,10 @@ class HrApplyActivity : AppCompatActivity() {
 
     /** 日期 + 时间选择，最终格式 yyyy-MM-dd HH:mm */
     private fun addTimeField(hintRes: Int): TextInputEditText {
-        val box = fieldBox(TextInputLayout.BOX_BACKGROUND_OUTLINE)
-        box.setHint(hintRes)
-        val et = TextInputEditText(this).apply {
-            layoutParams = LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)
+        val et = addTextField(hintRes).apply {
             isFocusable = false
             isClickable = true
         }
-        box.addView(et)
         et.setOnClickListener {
             val now = LocalDateTime.now()
             DatePickerDialog(this, { _, y, m, d ->
@@ -313,15 +315,6 @@ class HrApplyActivity : AppCompatActivity() {
         }
         return et
     }
-
-    private fun fieldBox(boxMode: Int): TextInputLayout = TextInputLayout(
-        this, null, com.google.android.material.R.attr.textInputOutlinedStyle
-    ).apply {
-        layoutParams = LinearLayout.LayoutParams(
-            ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT
-        ).apply { topMargin = dp(10) }
-        this.boxBackgroundMode = boxMode
-    }.also { fieldBox.addView(it) }
 
     private fun dp(v: Int): Int = (v * resources.displayMetrics.density).toInt()
 
